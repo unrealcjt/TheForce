@@ -1,0 +1,77 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scenes/combat/boss/boss_calibrator_ai.gd" id="1_cal"]
+[ext_resource type="Shader" path="res://shaders/vfx_particle_glow.gdshader" id="2_pglow"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cal"]
+radius = 0.65
+height = 2.5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cal_tele"]
+size = Vector2(1, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_cal_marker"]
+size = Vector3(0.40, 0.48, 0.40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cal_marker"]
+shading_mode = 0
+albedo_color = Color(0.40, 0.94, 1.0, 1)
+emission_enabled = true
+emission = Color(0.35, 0.88, 1.0, 1)
+emission_energy_multiplier = 1.85
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sync"]
+emission_shape = 1
+emission_sphere_radius = 0.85
+direction = Vector3(0, 1, 0)
+spread = 135.0
+initial_velocity_min = 5.0
+initial_velocity_max = 10.5
+gravity = Vector3(0, -4, 0)
+scale_min = 0.16
+scale_max = 0.36
+color = Color(0.86, 0.92, 1.0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sync_mesh"]
+shader = ExtResource("2_pglow")
+shader_parameter/shape_mode = 3
+shader_parameter/tint_color = Color(0.38, 0.90, 1.0, 0.95)
+shader_parameter/core_color = Color(0.96, 0.99, 1.0, 1.0)
+shader_parameter/hdr_boost = 1.90
+shader_parameter/billboard_camera = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_sync_mesh"]
+material = SubResource("ShaderMaterial_sync_mesh")
+size = Vector2(0.32, 0.40)
+
+[node name="BossCalibrator" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_cal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("CapsuleShape3D_cal")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="TelegraphRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(10.4, 0, 0, 0, 1, 0, 0, 0, 10.4, 0, 0.05, 0)
+visible = false
+mesh = SubResource("PlaneMesh_cal_tele")
+
+[node name="LockMarker" type="MeshInstance3D" parent="."]
+visible = false
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 3.25, 0)
+mesh = SubResource("PrismMesh_cal_marker")
+material_override = SubResource("StandardMaterial3D_cal_marker")
+
+[node name="SyncBurstParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+emitting = false
+amount = 64
+lifetime = 1.25
+one_shot = true
+explosiveness = 0.95
+process_material = SubResource("ParticleProcessMaterial_sync")
+draw_pass_1 = SubResource("QuadMesh_sync_mesh")

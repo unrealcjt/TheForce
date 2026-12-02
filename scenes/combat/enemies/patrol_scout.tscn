@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/combat/enemies/patrol_scout_ai.gd" id="1_ai"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_scout"]
+radius = 0.45
+height = 1.75
+
+[sub_resource type="PrismMesh" id="PrismMesh_marker"]
+size = Vector3(0.32, 0.40, 0.32)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_marker"]
+shading_mode = 0
+albedo_color = Color(1.0, 0.86, 0.36, 1)
+emission_enabled = true
+emission = Color(1.0, 0.82, 0.25, 1)
+emission_energy_multiplier = 1.85
+
+[node name="PatrolScout" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_ai")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_scout")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="LockMarker" type="MeshInstance3D" parent="."]
+visible = false
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 2.25, 0)
+mesh = SubResource("PrismMesh_marker")
+material_override = SubResource("StandardMaterial3D_marker")

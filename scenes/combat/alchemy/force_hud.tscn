@@ -1,0 +1,359 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scenes/combat/alchemy/force_hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scenes/combat/alchemy/force_vessel_bar.gd" id="2_bar"]
+[ext_resource type="Script" path="res://scenes/combat/vfx/floating_combat_text.gd" id="3_float"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.05, 0.055, 0.09, 0.84)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.45, 0.60, 0.65)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bark"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.04, 0.045, 0.08, 0.90)
+border_width_left = 3
+border_color = Color(0.65, 0.45, 0.95, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.05, 0.06, 0.10, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.58, 0.48, 0.84, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="ForceHUD" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FloatingTextLayer" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_float")
+
+[node name="TopBossBox" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 18.0
+offset_right = 360.0
+offset_bottom = 112.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="BossNameRow" type="HBoxContainer" parent="Root/TopBossBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BossNameLabel" type="Label" parent="Root/TopBossBox/BossNameRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.92, 0.86, 1)
+theme_override_font_sizes/font_size = 20
+text = "见习圣骑士 · 卡西乌斯"
+
+[node name="EnemyCountBadge" type="Label" parent="Root/TopBossBox/BossNameRow"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.45, 1)
+theme_override_font_sizes/font_size = 15
+text = "剩余敌人：3 / 3  "
+
+[node name="ArmorBadge" type="Label" parent="Root/TopBossBox/BossNameRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "核契圣甲：完好"
+
+[node name="BossHPBar" type="ProgressBar" parent="Root/TopBossBox"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_filter = 2
+max_value = 420.0
+value = 420.0
+show_percentage = false
+
+[node name="IntelHintLabel" type="Label" parent="Root/TopBossBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.46, 0.96, 0.68, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HelpPanel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -335.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = 294.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="HelpLabel" type="Label" parent="Root/HelpPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.87, 0.94, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "【操作速查 · 按 H 隐藏】
+WASD：移动   鼠标：视角
+Tab / 中键：锁定   C：切换目标
+空格：跳跃（跃避地面震波+G）
+Shift：闪避/空中瞬步（完美闪避+W）
+左键：三段轻斩 / 空中连斩（+曜弧 E）
+F：重劈 / 空中星陨坠击（范围 +32 G）
+E：蚀刺 / 空中俯冲蚀刺（穿甲 +W）
+右键：格挡/弹反（完美弹反 +S）
+1/2/3/4：切引导力  按住 Q：专注速咏
+R：法池满 100 展开配比魔法阵
+Esc：暂停菜单 / 法典 / 三轨音量"
+
+[node name="BottomLeftVitals" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -114.0
+offset_right = 330.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HPBar" type="ProgressBar" parent="Root/BottomLeftVitals"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_filter = 2
+max_value = 120.0
+value = 120.0
+
+[node name="StaminaBar" type="ProgressBar" parent="Root/BottomLeftVitals"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+mouse_filter = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="LockStatusLabel" type="Label" parent="Root/BottomLeftVitals"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.82, 0.94, 0.92)
+theme_override_font_sizes/font_size = 13
+text = "锁定目标：见习圣骑士 · 卡西乌斯 [Tab 切换]"
+
+[node name="BottomRightAlchemy" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = -126.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="VesselHeader" type="Label" parent="Root/BottomRightAlchemy"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "四力炼金法池：0 / 100"
+
+[node name="VesselBar" type="Control" parent="Root/BottomRightAlchemy"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_bar")
+
+[node name="ElementRowLabel" type="Label" parent="Root/BottomRightAlchemy"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.88, 0.96, 1)
+theme_override_font_sizes/font_size = 13
+text = "▶[1]重渊(G):0%  [2]曜弧(E):0%  [3]核契(S):0%  [4]蚀变(W):0%"
+
+[node name="PreviewLabel" type="Label" parent="Root/BottomRightAlchemy"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.94, 1)
+theme_override_font_sizes/font_size = 14
+text = "当前配比预览：未充能"
+
+[node name="BarkPanel" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -390.0
+offset_top = -224.0
+offset_right = 390.0
+offset_bottom = -142.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bark")
+
+[node name="BarkVBox" type="VBoxContainer" parent="Root/BarkPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="BarkSpeaker" type="Label" parent="Root/BarkPanel/BarkVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="BarkText" type="Label" parent="Root/BarkPanel/BarkVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.94, 0.90, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="PauseOverlay" type="CenterContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PausePanel" type="PanelContainer" parent="Root/PauseOverlay"]
+custom_minimum_size = Vector2(440, 420)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="VBox" type="VBoxContainer" parent="Root/PauseOverlay/PausePanel"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="Root/PauseOverlay/PausePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.88, 0.68, 1)
+theme_override_font_sizes/font_size = 24
+text = "战斗已暂停"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Root/PauseOverlay/PausePanel/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "继续战斗 [Esc]"
+
+[node name="CodexButton" type="Button" parent="Root/PauseOverlay/PausePanel/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "查看四力法典与配方（Codex）"
+
+[node name="RematchButton" type="Button" parent="Root/PauseOverlay/PausePanel/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "重新开始本场战斗"
+
+[node name="VolumeRow" type="HBoxContainer" parent="Root/PauseOverlay/PausePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="VolLabel" type="Label" parent="Root/PauseOverlay/PausePanel/VBox/VolumeRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "主音量"
+
+[node name="VolumeSlider" type="HSlider" parent="Root/PauseOverlay/PausePanel/VBox/VolumeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+value = 85.0
+
+[node name="MuteButton" type="Button" parent="Root/PauseOverlay/PausePanel/VBox/VolumeRow"]
+custom_minimum_size = Vector2(72, 28)
+layout_mode = 2
+text = "声音开"
+
+[node name="BgmRow" type="HBoxContainer" parent="Root/PauseOverlay/PausePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BgmLabel" type="Label" parent="Root/PauseOverlay/PausePanel/VBox/BgmRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "配乐BGM"
+
+[node name="BgmSlider" type="HSlider" parent="Root/PauseOverlay/PausePanel/VBox/BgmRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+value = 78.0
+
+[node name="SfxRow" type="HBoxContainer" parent="Root/PauseOverlay/PausePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SfxLabel" type="Label" parent="Root/PauseOverlay/PausePanel/VBox/SfxRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "战斗音效"
+
+[node name="SfxSlider" type="HSlider" parent="Root/PauseOverlay/PausePanel/VBox/SfxRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+value = 88.0
+
+[node name="RestartButton" type="Button" parent="Root/PauseOverlay/PausePanel/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "返回主菜单"

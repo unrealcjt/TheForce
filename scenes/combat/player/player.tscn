@@ -1,0 +1,111 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scenes/combat/player/player_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scenes/combat/player/camera_rig.gd" id="2_cam"]
+[ext_resource type="Shader" path="res://shaders/magic_circle.gdshader" id="3_circle"]
+[ext_resource type="Shader" path="res://shaders/slash_arc.gdshader" id="4_slash"]
+[ext_resource type="Shader" path="res://shaders/vfx_particle_glow.gdshader" id="5_pglow"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.42
+height = 1.82
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_slash"]
+shader = ExtResource("4_slash")
+shader_parameter/slash_color = Color(0.25, 0.85, 1, 1)
+shader_parameter/core_color = Color(0.95, 0.98, 1, 1)
+shader_parameter/progress = 0.0
+shader_parameter/alpha_scale = 1.0
+shader_parameter/hdr_intensity = 1.75
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_slash"]
+size = Vector2(3.6, 3.6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_footring"]
+shader = ExtResource("3_circle")
+shader_parameter/primary_color = Color(0.56, 0.24, 0.92, 1)
+shader_parameter/secondary_color = Color(0.2, 0.78, 1, 1)
+shader_parameter/intensity = 1.15
+shader_parameter/fill_progress = 0.0
+shader_parameter/spin_speed = 1.1
+shader_parameter/pulse_speed = 3.5
+shader_parameter/alpha_scale = 0.84
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_foot"]
+size = Vector2(1, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_channel"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 1.6
+emission_ring_radius = 1.8
+emission_ring_inner_radius = 1.2
+radial_accel_min = -6.5
+radial_accel_max = -3.8
+orbit_velocity_min = 0.8
+orbit_velocity_max = 1.5
+gravity = Vector3(0, 1.4, 0)
+scale_min = 0.55
+scale_max = 1.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_channel_spark"]
+shader = ExtResource("5_pglow")
+shader_parameter/shape_mode = 0
+shader_parameter/tint_color = Color(0.68, 0.38, 1.0, 0.90)
+shader_parameter/core_color = Color(1.0, 0.98, 1.0, 1.0)
+shader_parameter/hdr_boost = 1.65
+shader_parameter/billboard_camera = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_channel_spark"]
+material = SubResource("ShaderMaterial_channel_spark")
+size = Vector2(0.20, 0.20)
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_ctrl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="SlashArc" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0.95)
+visible = false
+material_override = SubResource("ShaderMaterial_slash")
+mesh = SubResource("PlaneMesh_slash")
+
+[node name="FootForceRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.2, 0, 0, 0, 1, 0, 0, 0, 2.2, 0, 0.05, 0)
+visible = false
+material_override = SubResource("ShaderMaterial_footring")
+mesh = SubResource("PlaneMesh_foot")
+
+[node name="ChannelParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+emitting = false
+amount = 64
+lifetime = 0.72
+process_material = SubResource("ParticleProcessMaterial_channel")
+draw_pass_1 = SubResource("QuadMesh_channel_spark")
+
+[node name="ChannelLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+visible = false
+light_color = Color(0.56, 0.24, 0.92, 1)
+light_energy = 2.4
+omni_range = 6.2
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+script = ExtResource("2_cam")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig"]
+spring_length = 5.4
+margin = 0.25
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.4, 0)
+fov = 62.0

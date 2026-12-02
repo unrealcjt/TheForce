@@ -1,0 +1,69 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/combat/boss/boss_vera_ai.gd" id="1_vera"]
+[ext_resource type="Shader" path="res://shaders/vfx_particle_glow.gdshader" id="2_pglow"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vera"]
+radius = 0.48
+height = 1.95
+
+[sub_resource type="PrismMesh" id="PrismMesh_vera_marker"]
+size = Vector3(0.34, 0.42, 0.34)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vera_marker"]
+shading_mode = 0
+albedo_color = Color(0.84, 0.56, 1.0, 1)
+emission_enabled = true
+emission = Color(0.76, 0.40, 1.0, 1)
+emission_energy_multiplier = 1.85
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vshatter"]
+emission_shape = 1
+emission_sphere_radius = 0.65
+direction = Vector3(0, 1, 0)
+spread = 110.0
+initial_velocity_min = 4.5
+initial_velocity_max = 9.5
+gravity = Vector3(0, -6, 0)
+scale_min = 0.14
+scale_max = 0.32
+color = Color(0.72, 0.45, 1.0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vshard"]
+shader = ExtResource("2_pglow")
+shader_parameter/shape_mode = 3
+shader_parameter/tint_color = Color(0.74, 0.42, 1.0, 0.95)
+shader_parameter/core_color = Color(0.98, 0.94, 1.0, 1.0)
+shader_parameter/hdr_boost = 1.80
+shader_parameter/billboard_camera = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_vshard"]
+material = SubResource("ShaderMaterial_vshard")
+size = Vector2(0.28, 0.36)
+
+[node name="BossVera" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_vera")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+shape = SubResource("CapsuleShape3D_vera")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="LockMarker" type="MeshInstance3D" parent="."]
+visible = false
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 2.65, 0)
+mesh = SubResource("PrismMesh_vera_marker")
+material_override = SubResource("StandardMaterial3D_vera_marker")
+
+[node name="BarrierShatterParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+emitting = false
+amount = 58
+lifetime = 1.2
+one_shot = true
+explosiveness = 0.95
+process_material = SubResource("ParticleProcessMaterial_vshatter")
+draw_pass_1 = SubResource("QuadMesh_vshard")

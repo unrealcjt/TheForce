@@ -1,0 +1,164 @@
+{
+  "scene_id": "ch2_spire_intro",
+  "title": "第二幕 · 黑曜石试炼",
+  "background": "bg_spire_hearth_hall",
+  "start_node": "c2_entry",
+  "nodes": [
+    {
+      "id": "c2_entry",
+      "type": "narration",
+      "bg": "bg_spire_hearth_hall",
+      "location": "第二幕 · 大统合尖塔内环 · 壁炉大厅",
+      "clear_portraits": true,
+      "unlock_archives": ["archive_spire_hearth"],
+      "fx": "compass_alarm",
+      "text": "轰隆——百尺高的黑曜石外门在众人身后彻底闭合，一层冰冷的四色力场幕墙将整座尖塔与外界隔绝。大厅中央的青铜火盆静静燃烧，映照着立柱上密密麻麻、绝非中世纪工匠所能雕琢的发光刻度。五名踏入试炼的同行者，第一次被困在了同一座密室里。",
+      "next": "c2_hearth_1"
+    },
+    {
+      "id": "c2_hearth_1",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_serious",
+      "side": "right",
+      "text": "“外部通路已被物理封锁，直到有人打穿前面那座六角星门、登上塔顶校准核心。各位——既然谁都出不去，不如把藏在袖子里的底牌都摊在火盆边吧。”",
+      "next": "c2_hearth_2"
+    },
+    {
+      "id": "c2_hearth_2",
+      "type": "dialogue",
+      "speaker": "薇拉",
+      "portrait": "vera_normal",
+      "side": "left",
+      "text": "“我先来。占星院的典籍记载，一百年前进入尖塔的九名试炼者中，只有一人活了下来——却再也没有走下高塔。若我们彼此猜忌，恐怕连前面那扇星门后的古代构造体都过不去。”",
+      "next": "c2_branch_cassius"
+    },
+    {
+      "id": "c2_branch_cassius",
+      "type": "branch",
+      "branches": [
+        { "condition": { "flag": "ch0_ending", "equals": "A" }, "next": "c2_cas_a" },
+        { "default": true, "next": "c2_cas_other" }
+      ]
+    },
+    {
+      "id": "c2_cas_a",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_shaken",
+      "side": "right",
+      "text": "“……我把教会赐予的『核契圣甲』碎片带进了塔里。在灰岩镇矿坑被兰斯击碎的那一晚，我在铠甲夹层里亲眼看见了和这座黑曜石大厅一模一样的冷银刻度。教会隐瞒了整整千年——我必须亲眼去塔顶问个明白！”",
+      "next": "c2_hearth_3"
+    },
+    {
+      "id": "c2_cas_other",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_stern",
+      "side": "right",
+      "text": "“我奉教团密令追随尖塔异动至此……但亲眼看见这座圣殿石柱里的精密机械刻线后，我已无法再把一切简单归咎于异端。在真相大白前，我的重剑暂不指向你们。”",
+      "next": "c2_hearth_3"
+    },
+    {
+      "id": "c2_hearth_3",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "left",
+      "text": "“快看前面那扇六角星门！门后的能量读数正在急剧攀升——有一尊同时挂载着引力、电磁、强核、弱核四颗元素核的古代守护构造体正在苏醒！”",
+      "next": "c2_hearth_4"
+    },
+    {
+      "id": "c2_hearth_4",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_serious",
+      "side": "left",
+      "text": "“看来想继续往上走，得先过这座高塔自己的『安检』。火盆边的各位——星门马上就要开了，我们按哪套方案打？”",
+      "next": "c2_choice_alliance"
+    },
+    {
+      "id": "c2_choice_alliance",
+      "type": "choice",
+      "prompt": "面对星门后苏醒的「四律仲裁者 · 零号」，你决定信任并采用哪方策略？",
+      "options": [
+        {
+          "text": "与艾琳、卡西乌斯完全坦诚：对照圣甲刻度破译构造体三阶段调谐协议（解锁全程 HUD 破防提示 / 开局 G20+W20）",
+          "set_flags": { "ch2_shared_truth_pact": true },
+          "set_intel": { "ch2_calibrator_protocol_known": true },
+          "set_modifiers": { "player_start_force": { "G": 20, "E": 0, "S": 0, "W": 20 } },
+          "add_affinity": { "erin": 2, "cassius": 2 },
+          "toast": "信任同盟生效：已破译三阶段弱点协议（一阶G / 二阶G+W或S+W / 三阶双力融合或大统一）！",
+          "next": "c2_opt_truth"
+        },
+        {
+          "text": "与雷恩、薇拉联手过载星门能源回路：削弱仲裁者护盾并预充高能法池（对手护盾-15% / 开局 E30+S30）",
+          "set_flags": { "ch2_sabotaged_relay": true },
+          "set_modifiers": {
+            "boss_start_armor_multiplier": 0.85,
+            "player_start_force": { "G": 0, "E": 30, "S": 30, "W": 0 }
+          },
+          "add_affinity": { "rhein": 2, "vera": 2 },
+          "toast": "工坊×占星联手生效：仲裁者护盾削弱 15%，开局预充能 E:30 / S:30（60/100）！",
+          "next": "c2_opt_relay"
+        },
+        {
+          "text": "保留底牌、孤身主攻：将四力均匀压在临界边缘，准备亲手轰出禁忌阵「大统一奇点」（开局四力各 +15 = 60/100）",
+          "set_flags": { "ch2_lone_wolf": true },
+          "set_modifiers": { "player_start_force": { "G": 15, "E": 15, "S": 15, "W": 15 } },
+          "toast": "大统一预备态生效：开局四力均衡 G15 / E15 / S15 / W15（60/100），极易直接触发「大统一奇点」！",
+          "next": "c2_opt_lone"
+        }
+      ]
+    },
+    {
+      "id": "c2_opt_truth",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_polite",
+      "side": "right",
+      "text": "“谢谢你的信任，兰斯。艾琳的破译很清楚：它一阶以曜弧超频，用重渊(G)压制；二阶切核契过载，用 G+W 或 S+W 拆盾；三阶临界失控时，用任意双力融合或大统一奇点即可同步它的核心！后背交给我们！”",
+      "next": "c2_to_combat"
+    },
+    {
+      "id": "c2_opt_relay",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_smirk",
+      "side": "right",
+      "fx": "blade_glow",
+      "text": "“漂亮！薇拉用重力锁住了星门电容，我把回流的高压电弧直接导进你的法池了！护盾已经掉了成色，进门先给那铁疙瘩来一记狠的！”",
+      "next": "c2_to_combat"
+    },
+    {
+      "id": "c2_opt_lone",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "fx": "four_force_flash",
+      "text": "“谁知道你们谁会在塔顶反水？前面那尊四律仲裁者交给我单挑——正好拿它试试掌心里四种力全部揉在一起的滋味！”",
+      "next": "c2_to_combat"
+    },
+    {
+      "id": "c2_to_combat",
+      "type": "narration",
+      "fx": "battle_flash",
+      "text": "六角星门发出震耳欲聋的机括解锁声缓缓分开！耀眼的苍蓝与深紫弧光涌出大厅，悬浮在十二根发光黑曜石巨柱中央的四律仲裁者·零号猛然睁开冰冷的观测光缝——无缝切入第二幕 3D 终极 Boss 战！",
+      "next": "c2_start_combat"
+    },
+    {
+      "id": "c2_start_combat",
+      "type": "start_combat",
+      "encounter_id": "ch2_boss_calibrator",
+      "aftermath_story": "res://data/stories/ch2_spire_aftermath.json",
+      "banner": "黑曜石尖塔校准大厅 · 四律仲裁者·零号",
+      "on_victory_weakness": "c2a_sync_1",
+      "on_victory_normal": "c2a_win_1",
+      "on_defeat": "c2a_defeat_1",
+      "banner_victory_weakness": "第二幕真结局 · 沉默司铎现身",
+      "banner_victory_normal": "第二幕终章 · 强行突破核心",
+      "banner_defeat": "校准大厅 · 退守壁炉休整"
+    }
+  ]
+}

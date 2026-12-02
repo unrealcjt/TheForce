@@ -1,0 +1,391 @@
+{
+  "scene_id": "ch0_aftermath",
+  "title": "序章 · 战后收束",
+  "background": "bg_mine_entrance_nightfall",
+  "start_node": "n4a_1",
+  "nodes": [
+    {
+      "id": "n4a_1",
+      "type": "narration",
+      "bg": "bg_mine_entrance_nightfall",
+      "location": "结局 A · 裂痕初现 — 北坡矿坑雨夜",
+      "clear_portraits": true,
+      "set_flags": { "ch0_unlocked_truth_archive": true },
+      "text": "雨势渐小。卡西乌斯单膝跪在泥水里，重剑插在身侧，却根本顾不上擦拭嘴角的血迹。他双手发抖地捧着崩落的一块『核契圣甲』碎片，死死盯着胸甲破口处露出的内层衬板——",
+      "next": "n4a_2"
+    },
+    {
+      "id": "n4a_2",
+      "type": "narration",
+      "text": "在那层中世纪粗犷锻铁外壳之下，本该是皮革内衬的位置，竟然嵌着一小截无比平滑、泛着冷冽银灰光泽、刻满极细精密几何刻度与微型回路的奇异合金。一缕微弱的蓝白色指示光点正在刻度末端规律闪烁。",
+      "next": "n4a_3"
+    },
+    {
+      "id": "n4a_3",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_shocked",
+      "side": "right",
+      "text": "“……这不是圣堂铁匠铺锻打出来的东西。没有锤印，没有祷文铭刻……这些比发丝还细的整齐刻度，到底是什么？”",
+      "next": "n4a_4"
+    },
+    {
+      "id": "n4a_4",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_serious",
+      "side": "left",
+      "text": "“我走南闯北见过不少矮人精工和王都名器，可从来没见过把金属切得像镜面一样、还在里头藏着发光刻度的手艺。这就是你们教会吹嘘的‘神赐圣甲’？”",
+      "next": "n4a_5"
+    },
+    {
+      "id": "n4a_5",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_shaken",
+      "side": "right",
+      "text": "“主教大人告诉我们，『核契圣甲』是苦修修士用百年虔诚向四柱神明祈来的奇迹……可你刚才明明只是把重渊和蚀变混在了一起，就像抓住了某种……某种死板的机械规矩一样，轻易就把它拆开了。”",
+      "next": "n4a_6"
+    },
+    {
+      "id": "n4a_6",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_normal",
+      "side": "left",
+      "text": "“不是我抓住了规矩，是灰岩镇一个爱算账的炼金学徒算出来的。她说，只要是受力的结构，就一定有崩裂的算式——无关神明，只是道理。”",
+      "next": "n4a_7"
+    },
+    {
+      "id": "n4a_7",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_serious",
+      "side": "right",
+      "text": "“……今晚在北坡矿坑，我没有遇到任何可疑之人，那块异常黑石也已经坠入乱石涧销毁了。”",
+      "next": "n4a_8"
+    },
+    {
+      "id": "n4a_8",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_surprised",
+      "side": "left",
+      "text": "“哦？不拿你的《四柱条例》抓我回驿站了？”",
+      "next": "n4a_9"
+    },
+    {
+      "id": "n4a_9",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_polite",
+      "side": "right",
+      "text": "“在弄清楚我们披在身上的究竟是什么之前，我没资格替条例审判别人。我叫卡西乌斯——如果融进你掌心的那块黑石引发了更多无法解释的怪事，来王都北门的圣堂骑士营找我。我想，我们很快还会再见的。”",
+      "next": "n4a_10"
+    },
+    {
+      "id": "n4a_10",
+      "type": "narration",
+      "bg": "bg_alchemy_shop_night",
+      "location": "结局 A · 裂痕初现 — 深夜杂货铺",
+      "clear_portraits": true,
+      "text": "卡西乌斯转身消失在漫山夜雨中。兰斯推门回到杂货铺，把带回的一小片圣甲碎屑拍在柜台上，将矿坑里发生的一切原原本本讲了一遍。",
+      "next": "n4a_11"
+    },
+    {
+      "id": "n4a_11",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_shocked",
+      "side": "right",
+      "text": "“……等距微米级刻度，还有非天然同位素衰变余温。兰斯，你确定这是从教会制式圣甲的夹层里掉出来的？！”",
+      "next": "n4a_12"
+    },
+    {
+      "id": "n4a_12",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_normal",
+      "side": "left",
+      "text": "“千真万确。那个小骑士看到这玩意儿的时候，脸白得跟见了鬼一样。还有我这只手——现在只要我一动念头，连屋檐上雨滴落下的快慢都能感觉到。”",
+      "next": "n4a_13"
+    },
+    {
+      "id": "n4a_13",
+      "type": "narration",
+      "fx": "four_force_flash",
+      "text": "艾琳深吸一口气，用小铜钥匙打开柜台底层上锁的暗抽屉，摊开一卷边缘被火烧焦的残破羊皮纸——上面用炭笔摹绘的纹路，竟与圣甲内层的几何刻度、以及兰斯掌心的四环烙印分毫不差！",
+      "next": "n4a_14"
+    },
+    {
+      "id": "n4a_14",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_surprised",
+      "side": "left",
+      "text": "“这是……你早就见过这种花纹？！”",
+      "next": "n4a_15"
+    },
+    {
+      "id": "n4a_15",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "right",
+      "text": "“三年前，我在王都皇家炼金学院的地下禁书库里翻到了半页远古拓片，上面写着一行被教会涂黑的古语——『四大神律皆为刻度，尖塔之下并无神明』。我只是把这句话写进了结业论文，第二天就被冠上异端罪名除名流放了。”",
+      "next": "n4a_16"
+    },
+    {
+      "id": "n4a_16",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_excited",
+      "side": "right",
+      "text": "“兰斯，你掌心里吞下去的根本不是什么矿石，而是远古那座『大统合尖塔』散落出来的钥匙碎片！灰岩镇瞒不住太久了……等天一亮，我们的好日子恐怕就要变成一场大麻烦了。”",
+      "next": "n4a_17"
+    },
+    {
+      "id": "n4a_17",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“十枚银币没赚着，倒把整个大陆最大的黑锅背手上了……行吧，艾琳学者，看来这趟镖，我得陪你一直押到那座黑曜石尖塔顶上了。”",
+      "next": "n4a_end"
+    },
+    {
+      "id": "n4a_end",
+      "type": "ending",
+      "title": "序章 · 真结局 A《裂痕初现》",
+      "summary": "你成功利用「重渊(G) + 蚀变(W) · 熵寂深渊」瓦解了卡西乌斯的核契圣甲，提前揭开了『圣甲下的高维合金刻度』与『尖塔之下并无神明』的禁忌真相，并赢得年轻圣骑士的暗中动摇与王都之约。\n\n[color=#6ef0a0]★ 已解锁第一幕特殊档案：《圣甲下的刻度》[/color]"
+    },
+    {
+      "id": "n4b_1",
+      "type": "narration",
+      "bg": "bg_mine_entrance_nightfall",
+      "location": "结局 B · 利刃立威 — 北坡矿坑雨夜",
+      "clear_portraits": true,
+      "text": "刀光散尽。卡西乌斯被兰斯最后一记强劲的斩击震退数步，重盾在泥地上犁出一道深沟。他的『核契圣甲』布满焦痕与剑印，却依然完好地散发着暗红微光。",
+      "next": "n4b_2"
+    },
+    {
+      "id": "n4b_2",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_surprised",
+      "side": "right",
+      "text": "“……好霸道的剑路，还有那种完全违背神学常理的混杂法阵。在不动用高阶圣堂禁咒的情况下，我竟然正面落败了。”",
+      "next": "n4b_3"
+    },
+    {
+      "id": "n4b_3",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“你的乌龟壳也够硬的，砍得我虎口发麻。胜负已分，见习骑士——现在我可以回镇上喝我的热茶了吗？”",
+      "next": "n4b_4"
+    },
+    {
+      "id": "n4b_4",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_serious",
+      "side": "right",
+      "text": "“技不如人，卡西乌斯认输。今晚我不会再强行阻拦你。”",
+      "next": "n4b_5"
+    },
+    {
+      "id": "n4b_5",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_stern",
+      "side": "right",
+      "text": "“但身为教会骑士，我必须将此地出现的异常原石、以及能够同时驾驭多种律令的‘无铭调律者’如实上报教团。你本性并非歹人，我劝你尽早查清手掌里的隐患——下次来灰岩镇的，恐怕就是大圣堂的正式裁决官了。”",
+      "next": "n4b_6"
+    },
+    {
+      "id": "n4b_6",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_normal",
+      "side": "left",
+      "text": "“多谢提醒。下次要是再交手，记得换把轻点的盾。”",
+      "next": "n4b_7"
+    },
+    {
+      "id": "n4b_7",
+      "type": "narration",
+      "bg": "bg_alchemy_shop_night",
+      "location": "结局 B · 利刃立威 — 深夜杂货铺",
+      "clear_portraits": true,
+      "text": "杂货铺内，艾琳一边数落兰斯，一边用缠着药草的绷带替他包扎因硬劈重甲而微微震裂的右手虎口。",
+      "next": "n4b_8"
+    },
+    {
+      "id": "n4b_8",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_annoyed",
+      "side": "right",
+      "text": "“嘶——轻点动！我就知道你会跟那个铁罐头硬碰硬！教会那身『核契』圣甲连攻城弩都能弹开，你居然真靠蛮力和胡乱凑出来的法阵把人打退了？”",
+      "next": "n4b_9"
+    },
+    {
+      "id": "n4b_9",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“主要还是那块怪石头的功劳。它融进我手里之后，以前怎么都揉不到一块儿的几种律令，居然能顺着剑招自己缠成法阵……就是没能把那小子的胸甲劈开看看里头到底是什么构造。”",
+      "next": "n4b_10"
+    },
+    {
+      "id": "n4b_10",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "right",
+      "text": "“没劈开也好，至少没当场把事情闹到不可收拾。不过照那个死板小骑士的性子，报告最迟后天就会送到王都教团手里。而且……我总觉得那身圣甲的防御方式太像某种精密的死物了。”",
+      "next": "n4b_11"
+    },
+    {
+      "id": "n4b_11",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_normal",
+      "side": "left",
+      "text": "“怎么，后悔接这桩十银币的买卖了？”",
+      "next": "n4b_12"
+    },
+    {
+      "id": "n4b_12",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_smug",
+      "side": "right",
+      "text": "“后悔？我被学院赶出来三年，好不容易才逮到一个活生生的‘全四力调律样本’，怎么可能放你走！快去后屋睡一觉吧，兰斯——趁教会的调查团还没把灰岩镇围起来，明天一早咱们还有一堆秘密要撬开呢。”",
+      "next": "n4b_end"
+    },
+    {
+      "id": "n4b_end",
+      "type": "ending",
+      "title": "序章 · 常规结局 B《利刃立威》",
+      "summary": "你凭凌厉武技与混杂法阵正面压制了卡西乌斯，但未能击碎他的『核契圣甲』外壳，铠甲深处的秘密暂未显现，而教会调查团即将向灰岩镇逼近。\n\n[color=#f8d478]提示：可点击下方「再战卡西乌斯」，尝试在战中凑出「重渊(G) + 蚀变(W) · 熵寂深渊」瓦解圣甲，触发真结局 A！[/color]"
+    },
+    {
+      "id": "n4c_1",
+      "type": "narration",
+      "bg": "bg_mine_entrance_nightfall",
+      "location": "结局 C · 夜雨脱身 — 北坡矿坑雨夜",
+      "clear_portraits": true,
+      "text": "沉闷的撞击声！兰斯被卡西乌斯势大力沉的『核契』盾击正面震飞，单膝重重砸在泥水里，长剑脱手插在三步之外。卡西乌斯踏步上前，重剑剑锋稳稳停在兰斯咽喉前三寸。",
+      "next": "n4c_2"
+    },
+    {
+      "id": "n4c_2",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_serious",
+      "side": "right",
+      "text": "“胜负已分，把右手伸出来吧。你的剑术很精湛，但刚融合异物的身体根本承受不住毫无章法的律令冲撞——再打下去，不用我出手，你自己就会被反噬重伤。”",
+      "next": "n4c_3"
+    },
+    {
+      "id": "n4c_3",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_tired",
+      "side": "left",
+      "text": "“……啧，还真是滴水不漏的铁壳子。正面硬砍果然啃不动这身『核契』圣甲吗……”",
+      "next": "n4c_4"
+    },
+    {
+      "id": "n4c_4",
+      "type": "narration",
+      "fx": "repulsion_burst",
+      "text": "就在卡西乌斯伸手准备扣住兰斯手腕的瞬间，兰斯掌心的四环烙印骤然爆发出刺目的紫绿色乱流！一股不受控制的狂暴『重渊』斥力轰然炸开，将猝不及防的卡西乌斯连人带盾震退数步！",
+      "next": "n4c_5"
+    },
+    {
+      "id": "n4c_5",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_shocked",
+      "side": "right",
+      "text": "“什么？！没有咏唱也没有挥剑，黑石自己在护主排斥？！站住！”",
+      "next": "n4c_6"
+    },
+    {
+      "id": "n4c_6",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“多谢手下留情了，骑士大人！这第一回合算你赢，咱们改日再算账！”",
+      "next": "n4c_7"
+    },
+    {
+      "id": "n4c_7",
+      "type": "narration",
+      "bg": "bg_alchemy_shop_night",
+      "location": "结局 C · 夜雨脱身 — 深夜杂货铺",
+      "clear_portraits": true,
+      "text": "急促的敲门声后，浑身泥水、脸色苍白的兰斯闪身钻进杂货铺。艾琳连忙把厚重的木门闩死，拉上窗帘，转身递过来一碗热气腾腾的姜汤。",
+      "next": "n4c_8"
+    },
+    {
+      "id": "n4c_8",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_flustered",
+      "side": "right",
+      "text": "“你怎么搞成这副鬼样子回来？！那个见习圣骑士追上来了？”",
+      "next": "n4c_9"
+    },
+    {
+      "id": "n4c_9",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_tired",
+      "side": "left",
+      "text": "“甩掉了，北坡那条废弃排水沟只有镇上的老人才知道。不过……那块十银币的黑石头现在彻底赖在我右手里了，刚才要不是它自己炸了一下，我现在已经在教会驿站啃冷面包了。”",
+      "next": "n4c_10"
+    },
+    {
+      "id": "n4c_10",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "right",
+      "text": "“难怪你打不过他——你体内的四种原质完全是乱撞的，而那个圣骑士身上的『核契（强核力 S）』重甲最擅长正面硬吃普通斩击。”",
+      "next": "n4c_11"
+    },
+    {
+      "id": "n4c_11",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_normal",
+      "side": "right",
+      "set_intel": { "boss_warden_weakness_known": true, "boss_warden_weak_combo": ["G", "W"] },
+      "toast": "艾琳已写下配方：圣甲弱点「重渊(G) + 蚀变(W) · 熵寂深渊」已解锁！",
+      "text": "“听好了，兰斯：如果下次再撞上这种『核契』重甲，一定要凑出『重渊（引力 G）』加『蚀变（弱核力 W）』的『熵寂深渊』法阵，先用重力压住他，再用弱力从内部蚀穿他的圣甲结构！先把命养好——只要人还活着，场子随时能找回来。”",
+      "next": "n4c_12"
+    },
+    {
+      "id": "n4c_12",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“行，这次算我欠你一碗姜汤。下次再见面，我非把那身神气活现的圣甲拆下几块来看看不可。”",
+      "next": "n4c_end"
+    },
+    {
+      "id": "n4c_end",
+      "type": "ending",
+      "title": "序章 · 撤退结局 C《夜雨脱身》",
+      "summary": "初战惜败，但掌心黑石的本能斥力助你死里逃生。回到杂货铺后，艾琳已为你标明『核契圣甲』的物理破绽——重渊(G) + 蚀变(W)「熵寂深渊」。\n\n[color=#6ef0a0]★ 弱点情报已自动保留，点击「回到矿坑 · 再战卡西乌斯」即可带着新配方一雪前耻！[/color]"
+    }
+  ]
+}

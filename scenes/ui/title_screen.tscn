@@ -1,0 +1,175 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/title_screen.gd" id="1_title"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="MenuMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 640.0
+grow_vertical = 2
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_top = 56
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 40
+
+[node name="VBox" type="VBoxContainer" parent="MenuMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="MenuMargin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.88, 0.66, 1)
+theme_override_font_sizes/font_size = 54
+text = "THE FORCE"
+
+[node name="SubtitleLabel" type="Label" parent="MenuMargin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.84, 0.96, 1)
+theme_override_font_sizes/font_size = 20
+text = "四律调律者 · 2D 悬疑叙事 × 3D 魔武炼金"
+
+[node name="TaglineLabel" type="Label" parent="MenuMargin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.70, 0.80, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "「四大神律皆为刻度，尖塔之下并无神明」"
+
+[node name="Spacer" type="Control" parent="MenuMargin/VBox"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ButtonBox" type="VBoxContainer" parent="MenuMargin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="ContinueButton" type="Button" parent="MenuMargin/VBox/ButtonBox"]
+custom_minimum_size = Vector2(440, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "继续旅程（读取存档）"
+alignment = 0
+
+[node name="NewGameButton" type="Button" parent="MenuMargin/VBox/ButtonBox"]
+custom_minimum_size = Vector2(440, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "开始新旅程 · 序章《灰岩镇的异常委托》"
+alignment = 0
+
+[node name="Act1DirectButton" type="Button" parent="MenuMargin/VBox/ButtonBox"]
+custom_minimum_size = Vector2(440, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "章节体验 · 第一幕《失准的罗盘》（1v3 多敌战）"
+alignment = 0
+
+[node name="Act1FinaleButton" type="Button" parent="MenuMargin/VBox/ButtonBox"]
+custom_minimum_size = Vector2(440, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "章节体验 · 第一幕终章《王都占星院》（引力 Boss 薇拉）"
+alignment = 0
+
+[node name="Act2DirectButton" type="Button" parent="MenuMargin/VBox/ButtonBox"]
+custom_minimum_size = Vector2(440, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "章节体验 · 第二幕《黑曜石试炼》（三阶段仲裁者零号）"
+alignment = 0
+
+[node name="Act3DirectButton" type="Button" parent="MenuMargin/VBox/ButtonBox"]
+custom_minimum_size = Vector2(440, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "章节体验 · 第三幕终章《大统一之声》（终极 Boss 沉默司铎）"
+alignment = 0
+
+[node name="CodexButton" type="Button" parent="MenuMargin/VBox/ButtonBox"]
+custom_minimum_size = Vector2(440, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "四力炼金法典与情报档案（Codex）"
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="MenuMargin/VBox/ButtonBox"]
+custom_minimum_size = Vector2(440, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "退出游戏"
+alignment = 0
+
+[node name="SaveHintLabel" type="Label" parent="MenuMargin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.88, 0.74, 0.92)
+theme_override_font_sizes/font_size = 13
+text = "尚无本地存档"
+
+[node name="AudioBox" type="VBoxContainer" parent="MenuMargin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="AudioRow" type="HBoxContainer" parent="MenuMargin/VBox/AudioBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="VolLabel" type="Label" parent="MenuMargin/VBox/AudioBox/AudioRow"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.82, 0.90, 1)
+theme_override_font_sizes/font_size = 13
+text = "主音量"
+
+[node name="VolumeSlider" type="HSlider" parent="MenuMargin/VBox/AudioBox/AudioRow"]
+custom_minimum_size = Vector2(180, 20)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 100.0
+value = 85.0
+
+[node name="MuteButton" type="Button" parent="MenuMargin/VBox/AudioBox/AudioRow"]
+custom_minimum_size = Vector2(88, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "声音：开"
+
+[node name="SubAudioRow" type="HBoxContainer" parent="MenuMargin/VBox/AudioBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BgmLabel" type="Label" parent="MenuMargin/VBox/AudioBox/SubAudioRow"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.80, 0.92, 1)
+theme_override_font_sizes/font_size = 13
+text = "BGM"
+
+[node name="BgmSlider" type="HSlider" parent="MenuMargin/VBox/AudioBox/SubAudioRow"]
+custom_minimum_size = Vector2(130, 20)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 100.0
+value = 78.0
+
+[node name="SfxLabel" type="Label" parent="MenuMargin/VBox/AudioBox/SubAudioRow"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.80, 0.92, 1)
+theme_override_font_sizes/font_size = 13
+text = "音效"
+
+[node name="SfxSlider" type="HSlider" parent="MenuMargin/VBox/AudioBox/SubAudioRow"]
+custom_minimum_size = Vector2(130, 20)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 100.0
+value = 88.0

@@ -1,0 +1,211 @@
+{
+  "scene_id": "ch1_compass_intro",
+  "title": "第一幕 · 失准的罗盘",
+  "background": "bg_alchemy_shop_dusk",
+  "start_node": "c1_entry",
+  "nodes": [
+    {
+      "id": "c1_entry",
+      "type": "narration",
+      "bg": "bg_alchemy_shop_dusk",
+      "location": "第一幕 · 灰岩镇杂货铺（三日后清晨）",
+      "clear_portraits": true,
+      "unlock_archives": ["archive_compass_anomaly"],
+      "text": "北坡矿坑之夜过去第三天。清晨的灰岩镇没有下雨，但空气里却浮动着一股类似雷雨前夕的金属腥味。柜台上的黄铜罗盘正像喝醉了酒一样，毫无规律地一圈圈打转。",
+      "next": "c1_branch_ch0"
+    },
+    {
+      "id": "c1_branch_ch0",
+      "type": "branch",
+      "branches": [
+        { "condition": { "flag": "ch0_ending", "equals": "A" }, "next": "c1_from_a_1" },
+        { "condition": { "flag": "ch0_ending", "equals": "C" }, "next": "c1_from_c_1" },
+        { "default": true, "next": "c1_from_b_1" }
+      ]
+    },
+    {
+      "id": "c1_from_a_1",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "right",
+      "toast": "已继承序章真结局 A：卡西乌斯暗中递信，先遣巡逻队戒备下降",
+      "text": "“兰斯，你看门缝底下刚塞进来的无署名字条——字迹工整得像用尺子比着写的，准是那个叫卡西乌斯的小骑士派驿站小厮偷偷送来的。”",
+      "next": "c1_from_a_2"
+    },
+    {
+      "id": "c1_from_a_2",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“让我瞧瞧……『教团仅派轻装巡哨查勘北桥异象，切勿暴露掌心烙印』。哈，看来亲眼看见圣甲底下那层冷银刻度后，那位铁罐头少爷真的替我们把报告压下来了。”",
+      "next": "c1_common_1"
+    },
+    {
+      "id": "c1_from_b_1",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_annoyed",
+      "side": "right",
+      "toast": "已继承序章结局 B：教会已接到正式报告，北桥巡逻队戒备森严",
+      "text": "“我就说那位死板的小骑士真会一字不漏地往王都打报告！刚天亮，铁匠铺的老伙计就跑来报信，说教会先遣巡逻队已经连夜封了北面出镇的旧铁桥！”",
+      "next": "c1_from_b_2"
+    },
+    {
+      "id": "c1_from_b_2",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_normal",
+      "side": "left",
+      "text": "“倒也符合骑士的规矩。反正咱们留在灰岩镇迟早把镇子拖下水——趁大圣堂的正式裁决官还没赶到，先去桥头探探虚实。”",
+      "next": "c1_common_1"
+    },
+    {
+      "id": "c1_from_c_1",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_flustered",
+      "side": "right",
+      "toast": "已继承序章结局 C：兰斯熟记矿坑教训，提前避开镇口主哨",
+      "text": "“你右臂的淤青才刚消，可别又像前天晚上那样跟『核契』重甲硬撞了。刚才我去镇口打水，发现教会巡哨已经堵在北铁桥那头了。”",
+      "next": "c1_from_c_2"
+    },
+    {
+      "id": "c1_from_c_2",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“放心，吃过一次闷亏的人记性最好。再说，我掌心这枚四环烙印今天早上烫得厉害，肯定和镇上的怪事脱不了干系。”",
+      "next": "c1_common_1"
+    },
+    {
+      "id": "c1_common_1",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "right",
+      "text": "“不仅如此——半个钟头前镇口水井里的水违背『重渊』往上悬停了足足半寸！更吓人的是北面那座百年铸铁桥，一夜之间护栏竟像被『蚀变』扫过似的碎成了漫天红锈！”",
+      "next": "c1_common_2"
+    },
+    {
+      "id": "c1_common_2",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_serious",
+      "side": "left",
+      "text": "“井水倒流，铁桥一夜风化……这已经不是一块黑石头能闹出来的动静了。走，收拾好你的笔记，去北铁桥看看。”",
+      "next": "c1_bridge_1"
+    },
+    {
+      "id": "c1_bridge_1",
+      "type": "narration",
+      "bg": "bg_graystone_bridge_mist",
+      "location": "第一幕 · 灰岩镇北口 · 锈蚀铁桥",
+      "clear_portraits": true,
+      "fx": "compass_alarm",
+      "text": "冰冷的晨雾笼罩着山涧石桥。厚重的铸铁护栏已断成残缺的枯枝，猩红铁锈与幽绿微尘逆着微风缓缓升向灰蓝天际；桥面湿润的石板上，几颗碎石与水珠宛如被无形之手托住般悬浮在半空。更远处，黑曜石尖塔的剪影穿透云雾，正隐隐脉动。",
+      "next": "c1_bridge_2"
+    },
+    {
+      "id": "c1_bridge_2",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_shocked",
+      "side": "right",
+      "text": "“我的天……这根本不是普通的自然风化！是局部的引力常数与弱核衰变率同时失衡了！你看雾气对面——”",
+      "next": "c1_bridge_3"
+    },
+    {
+      "id": "c1_bridge_3",
+      "type": "narration",
+      "text": "浓雾深处传来整齐而急促的铁靴踏地声。一名身披『核契』重甲的教会裁决先遣队长，带着两名腰悬曜弧快剑的巡哨剑士迅速散开成扇形，封死了桥面去路！",
+      "next": "c1_bridge_4"
+    },
+    {
+      "id": "c1_bridge_4",
+      "type": "dialogue",
+      "speaker": "裁决先遣队长",
+      "portrait": "cassius_stern",
+      "side": "right",
+      "text": "“站住！感测仪在你们靠近桥头三十步时便已全频段报警！持有无铭异物波动的佣兵——立刻放下兵器，束手就擒！”",
+      "next": "c1_bridge_5"
+    },
+    {
+      "id": "c1_bridge_5",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_serious",
+      "side": "left",
+      "text": "“三个对手——正中一个铁壳队长，左右两翼是轻装快剑巡哨。艾琳，往桥墩后头躲好！”",
+      "next": "c1_choice_1"
+    },
+    {
+      "id": "c1_choice_1",
+      "type": "choice",
+      "prompt": "面对三人包抄阵型，你在拔剑迎战前如何借用桥面异象？",
+      "options": [
+        {
+          "text": "听取艾琳的群控建议：借悬空碎石与电雾，用「重渊(G)+曜弧(E) 磁暴漩涡」聚怪清场（+战术提示 / 开局 G20+E20）",
+          "set_flags": { "ch1_inspected_bridge_dust": true },
+          "set_intel": { "ch1_bridge_tactic_known": true },
+          "set_modifiers": { "player_start_force": { "G": 20, "E": 20, "S": 0, "W": 0 } },
+          "add_affinity": { "erin": 1 },
+          "toast": "战术联动生效：解锁多敌群控提示 (G+E 磁暴漩涡)，开局预充能 G:20 / E:20！",
+          "next": "c1_opt_a"
+        },
+        {
+          "text": "趁雾抢先突袭队长侧翼，打乱其核契盾阵，并蓄积破甲余力（对手圣甲-15% / 开局 G15+W25）",
+          "set_flags": { "ch1_prepared_vortex_lure": true },
+          "set_modifiers": {
+            "boss_start_armor_multiplier": 0.85,
+            "player_start_force": { "G": 15, "E": 0, "S": 0, "W": 25 }
+          },
+          "toast": "突袭联动生效：队长护甲减伤降至 85%，开局预充能 G:15 / W:25！",
+          "next": "c1_opt_b"
+        }
+      ]
+    },
+    {
+      "id": "c1_opt_a",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_excited",
+      "side": "right",
+      "fx": "blade_glow",
+      "text": "“好主意！两个轻装巡哨速度很快但站不住脚——只要用『重渊(G)』加『曜弧(E)』展开『磁暴漩涡』，就能把三个人硬生生拽成一团连环感电！别忘了按 [C] 可以随时切换锁定目标！”",
+      "next": "c1_to_combat"
+    },
+    {
+      "id": "c1_opt_b",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "fx": "four_force_flash",
+      "text": "“擒贼先擒王！趁浓雾还没散，先把领头那铁罐头的盾阵撞歪——至于左右两只快剑苍蝇，顺手一并扫了！”",
+      "next": "c1_to_combat"
+    },
+    {
+      "id": "c1_to_combat",
+      "type": "narration",
+      "fx": "battle_flash",
+      "text": "长剑出鞘，桥面悬浮的碎石与铁锈尘埃随兰斯的脚步剧烈震颤！三名教会先遣巡哨同时突进——无缝切入 3D 多敌遭遇战！",
+      "next": "c1_start_combat"
+    },
+    {
+      "id": "c1_start_combat",
+      "type": "start_combat",
+      "encounter_id": "ch1_bridge_ambush",
+      "aftermath_story": "res://data/stories/ch1_compass_aftermath.json",
+      "banner": "灰岩镇锈蚀铁桥 · 迎战教会先遣巡逻队",
+      "on_victory_weakness": "c1a_win_1",
+      "on_victory_normal": "c1a_win_1",
+      "on_defeat": "c1a_retreat_1",
+      "banner_victory_weakness": "第一幕 · 铁桥突围与电磁剑士",
+      "banner_victory_normal": "第一幕 · 铁桥突围与电磁剑士",
+      "banner_defeat": "第一幕 · 河道脱身与意外援手"
+    }
+  ]
+}

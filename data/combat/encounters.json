@@ -1,0 +1,102 @@
+{
+  "encounters": {
+    "ch0_boss_warden": {
+      "title": "北坡旧矿坑 · 对阵见习圣骑士卡西乌斯",
+      "arena_glb": "res://assets/models/mine_arena.glb",
+      "arena_mood": "mine_rain",
+      "player_spawn": [0.0, 0.0, 6.5],
+      "enemies": [
+        {
+          "archetype": "boss_cassius",
+          "name": "见习圣骑士 · 卡西乌斯",
+          "pos": [0.0, 0.0, -5.5],
+          "max_hp": 420.0,
+          "has_strong_armor": true,
+          "rim_color": [1.0, 0.36, 0.24]
+        }
+      ]
+    },
+    "ch1_bridge_ambush": {
+      "title": "灰岩镇锈蚀铁桥 · 迎战教会先遣巡逻队",
+      "arena_glb": "res://assets/models/bridge_arena.glb",
+      "arena_mood": "bridge_mist",
+      "player_spawn": [0.0, 0.0, 8.2],
+      "enemies": [
+        {
+          "archetype": "warden_captain",
+          "name": "裁决先遣队长 · 核契盾卫",
+          "pos": [0.0, 0.0, -5.8],
+          "max_hp": 250.0,
+          "has_strong_armor": true,
+          "rim_color": [1.0, 0.44, 0.22]
+        },
+        {
+          "archetype": "patrol_scout",
+          "name": "教会巡哨剑士 · 左翼",
+          "pos": [-4.4, 0.0, -2.4],
+          "max_hp": 140.0,
+          "has_strong_armor": false,
+          "flank_sign": -1.0,
+          "rim_color": [0.28, 0.80, 1.0]
+        },
+        {
+          "archetype": "patrol_scout",
+          "name": "教会巡哨剑士 · 右翼",
+          "pos": [4.4, 0.0, -2.4],
+          "max_hp": 140.0,
+          "has_strong_armor": false,
+          "flank_sign": 1.0,
+          "rim_color": [0.28, 0.80, 1.0]
+        }
+      ]
+    },
+    "ch1_boss_vera": {
+      "title": "王都占星院观测台 · 星轨引力试炼（观测长 薇拉）",
+      "arena_glb": "res://assets/models/observatory_arena.glb",
+      "arena_mood": "observatory_starlight",
+      "player_spawn": [0.0, 0.0, 8.0],
+      "enemies": [
+        {
+          "archetype": "boss_vera",
+          "name": "占星院观测长 · 薇拉",
+          "pos": [0.0, 0.0, -6.0],
+          "max_hp": 460.0,
+          "has_strong_armor": false,
+          "rim_color": [0.68, 0.36, 1.0]
+        }
+      ]
+    },
+    "ch2_boss_calibrator": {
+      "title": "黑曜石尖塔校准大厅 · 四律仲裁者·零号",
+      "arena_glb": "res://assets/models/spire_arena.glb",
+      "arena_mood": "spire_sanctum",
+      "player_spawn": [0.0, 0.0, 8.2],
+      "enemies": [
+        {
+          "archetype": "boss_calibrator",
+          "name": "四律仲裁者 · 零号",
+          "pos": [0.0, 0.0, -6.0],
+          "max_hp": 540.0,
+          "has_strong_armor": true,
+          "rim_color": [0.24, 0.86, 1.0]
+        }
+      ]
+    },
+    "ch3_boss_archivist": {
+      "title": "尖塔顶端大统一核心 · 沉默司铎（大统一残响）",
+      "arena_glb": "res://assets/models/apex_arena.glb",
+      "arena_mood": "apex_core",
+      "player_spawn": [0.0, 0.0, 8.6],
+      "enemies": [
+        {
+          "archetype": "boss_archivist",
+          "name": "沉默司铎 · 大统一残响",
+          "pos": [0.0, 0.0, -6.2],
+          "max_hp": 640.0,
+          "has_strong_armor": false,
+          "rim_color": [0.56, 0.90, 1.0]
+        }
+      ]
+    }
+  }
+}

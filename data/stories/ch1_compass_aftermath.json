@@ -1,0 +1,185 @@
+{
+  "scene_id": "ch1_compass_aftermath",
+  "title": "第一幕 · 铁桥之后",
+  "background": "bg_graystone_bridge_mist",
+  "start_node": "c1a_win_1",
+  "nodes": [
+    {
+      "id": "c1a_win_1",
+      "type": "narration",
+      "bg": "bg_graystone_bridge_mist",
+      "location": "第一幕 · 锈蚀铁桥 · 硝烟初散",
+      "clear_portraits": true,
+      "set_flags": { "ch1_met_rhein": true },
+      "unlock_archives": ["archive_workshop_rhein"],
+      "text": "法阵余晖在湿冷的桥面上缓缓敛去。两名巡哨剑士与核契队长接连倒地失去战力，散落的铁盾在石板上叮当作响。就在最后一名巡哨试图拉响腰间警哨的刹那——",
+      "next": "c1a_win_2"
+    },
+    {
+      "id": "c1a_win_2",
+      "type": "narration",
+      "fx": "blade_glow",
+      "text": "一道细若游丝的苍蓝电弧自桥头浓雾中精准劈落！警哨应声熔断成一截焦黑铜渣，却连那名巡哨的指尖都没有伤到分毫。",
+      "next": "c1a_win_3"
+    },
+    {
+      "id": "c1a_win_3",
+      "type": "dialogue",
+      "speaker": "？？？",
+      "portrait": "rhein_normal",
+      "side": "right",
+      "text": "“精彩的实战数据。一边用冷兵器周旋拉扯，一边把『重渊』、『曜弧』甚至『蚀变』同时压进一座法阵里——而且竟然没有发生力场热失控。”",
+      "next": "c1a_win_4"
+    },
+    {
+      "id": "c1a_win_4",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_serious",
+      "side": "left",
+      "text": "“阁下好精准的『曜弧』控电手艺。不过在把剑收回去之前，方便先报个名号吗？教会的人刚倒下，我可不想紧接着再招待第二拨。”",
+      "next": "c1a_win_5"
+    },
+    {
+      "id": "c1a_win_5",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_normal",
+      "side": "right",
+      "text": "“放心，我对教会的《四柱条例》毫无兴趣。我叫雷恩，王都炼金工坊的首席猎手。如果我没看错，旁边那位抱着焦黑笔记的小姐，就是三年前因『异端算式』被皇家学院除名的艾琳吧？”",
+      "next": "c1a_win_6"
+    },
+    {
+      "id": "c1a_win_6",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_shocked",
+      "side": "left",
+      "text": "“工坊首席迅雷剑·雷恩？！你……你怎么会跑来灰岩镇这种偏僻地方，还认得我的名字？”",
+      "next": "c1a_win_7"
+    },
+    {
+      "id": "c1a_win_7",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_serious",
+      "side": "right",
+      "text": "“因为王都占星院的观测长薇拉，三天前测到整片东境的引力潮汐偏移了千分之三——而偏偏就在同一晚，灰岩镇北坡爆发了一道罕见的四律共振脉冲。我是顺着罗盘的偏转角度一路找过来的。”",
+      "next": "c1a_common_1"
+    },
+    {
+      "id": "c1a_retreat_1",
+      "type": "narration",
+      "bg": "bg_graystone_bridge_mist",
+      "location": "第一幕 · 铁桥河谷 · 蓝电破围",
+      "clear_portraits": true,
+      "fx": "blade_glow",
+      "set_flags": { "ch1_met_rhein": true },
+      "set_intel": { "ch1_bridge_tactic_known": true },
+      "unlock_archives": ["archive_workshop_rhein"],
+      "toast": "已解锁群控提示：面对多敌时，G+E「磁暴漩涡」可强力聚怪感电！",
+      "text": "三名教会巡哨的夹击将兰斯逼至断桥边缘！千钧一发之际，一道炽烈精准的苍蓝电磁弧墙凭空炸开，强行隔断了巡哨的追击，一名身披深蓝工坊长风衣的剑士顺势将兰斯与艾琳拉入浓雾掩护的桥下小径。",
+      "next": "c1a_retreat_2"
+    },
+    {
+      "id": "c1a_retreat_2",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_serious",
+      "side": "right",
+      "text": "“以一敌三还敢在桥面硬碰硬，勇气可嘉，但效率太低。面对这种重甲加双快剑的编队，你该先用『重渊(G)』加『曜弧(E)』展开『磁暴漩涡』把他们拽到一处再收割。”",
+      "next": "c1a_retreat_3"
+    },
+    {
+      "id": "c1a_retreat_3",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_tired",
+      "side": "left",
+      "text": "“……多谢出手解围。听你说话像个拿着游标卡尺砍人的工匠——阁下是哪路神仙？”",
+      "next": "c1a_retreat_4"
+    },
+    {
+      "id": "c1a_retreat_4",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_normal",
+      "side": "right",
+      "text": "“王都炼金工坊首席猎手，雷恩。别紧张，我不是教会的走狗。我是顺着三天前北坡那道异常的四律共振脉冲，还有王都占星院观测长薇拉发来的轨道偏移警报，一路追踪到灰岩镇的。”",
+      "next": "c1a_common_1"
+    },
+    {
+      "id": "c1a_common_1",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_serious",
+      "side": "left",
+      "text": "“占星院、炼金工坊、还有教会的先遣巡逻队……一块拳头大的黑石头，把整个王都的大人物全招惹过来了？”",
+      "next": "c1a_common_2"
+    },
+    {
+      "id": "c1a_common_2",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_serious",
+      "side": "right",
+      "text": "“不止一块石头。百年一次的『大统合尖塔』正在提前苏醒——你看远方地平线上那道紫光。教会想用神学谎言把异常彻底捂死，而我更想知道，那座尖塔底层究竟是一台怎样的精密引擎。”",
+      "next": "c1a_common_3"
+    },
+    {
+      "id": "c1a_common_3",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_normal",
+      "side": "right",
+      "text": "“灰岩镇已经不安全了。跟我一起动身前往王都与尖塔外围吧——我负责搞定沿途路引与工坊补给，作为交换，让我近距离记录你这只右手调和四大基本力的实战参数。怎么样，划算的买卖吧？”",
+      "next": "c1a_choice_pact"
+    },
+    {
+      "id": "c1a_choice_pact",
+      "type": "choice",
+      "prompt": "面对雷恩的同行邀约，你打算如何回应？",
+      "options": [
+        {
+          "text": "干脆成交：“只要不把我当切片标本，管路费管补给的雇主我从不拒绝。”（与雷恩正式结盟 / 雷恩信赖 +2）",
+          "set_flags": { "ch1_accepted_rhein_pact": true },
+          "add_affinity": { "rhein": 2 },
+          "toast": "已与电磁剑士雷恩达成同盟契约（雷恩信赖 +2）",
+          "next": "c1a_pact_yes"
+        },
+        {
+          "text": "保持佣兵戒心：“顺路可以，情报互换，但我只听艾琳和我自己的剑。”（审慎同行 / 艾琳+1、雷恩+1）",
+          "set_flags": { "ch1_accepted_rhein_pact": false },
+          "add_affinity": { "erin": 1, "rhein": 1 },
+          "toast": "选择审慎同行：保持独立立场（艾琳信赖 +1，雷恩信赖 +1）",
+          "next": "c1a_pact_cautious"
+        }
+      ]
+    },
+    {
+      "id": "c1a_pact_yes",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_smirk",
+      "side": "right",
+      "text": "“爽快。我最欣赏讲效率的实用主义者。收好剑吧，兰斯——下一站王都观测台，引力占星师薇拉小姐想必已经等得不耐烦了。”",
+      "next": "c1a_end"
+    },
+    {
+      "id": "c1a_pact_cautious",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_normal",
+      "side": "right",
+      "text": "“谨慎是活得长久的前提，我尊重你的条件。不过等我们见到占星院的薇拉、走进那座黑曜石尖塔时——你会发现，只有把四种力拼在同一张图纸上，人类才有一线生机。”",
+      "next": "c1a_end"
+    },
+    {
+      "id": "c1a_end",
+      "type": "ending",
+      "next_chapter": "ch1_finale",
+      "title": "第一幕 · 前半章完《失准的罗盘》",
+      "summary": "你突破了灰岩镇北面锈蚀铁桥的教会多敌巡逻封锁，结识了王都炼金工坊首席电磁剑士「雷恩」，并正式踏上前往王都占星院与大统合尖塔外围的旅途。\n\n[color=#6ef0a0]★ 已解锁世界档案：《失准的罗盘与风化铁桥》《炼金工坊与电磁剑士雷恩》[/color]\n[color=#f8d478]★ 点击下方「推进至第一幕终章《王都占星院》 ▶」立即面见引力占星师薇拉！[/color]"
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "scene_id": "ch0_intro",
+  "title": "序章 · 灰岩镇・艾琳的杂货炼金铺（暮色细雨）",
+  "background": "bg_alchemy_shop_dusk",
+  "start_node": "n1_1",
+  "nodes": [
+    {
+      "id": "n1_1",
+      "type": "narration",
+      "bg": "bg_alchemy_shop_dusk",
+      "location": "第一场 · 灰岩镇・艾琳的杂货炼金铺（暮色细雨）",
+      "text": "木门上的铜铃“叮当”一响，带进一股潮湿的冷风。兰斯收起滴水的旧斗篷，拍了拍袖口上的木炭灰。窗外连绵秋雨敲打着屋檐，炉火偶尔发出噼啪轻响。",
+      "next": "n1_2"
+    },
+    {
+      "id": "n1_2",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_tired",
+      "side": "left",
+      "text": "“……外头这雨下得跟漏了天似的。艾琳，炉子上还有热水吗？刚替南街铁匠铺押完三车湿木炭，骨头缝里都是铁锈味。”",
+      "next": "n1_3"
+    },
+    {
+      "id": "n1_3",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_busy",
+      "side": "right",
+      "text": "“左手边陶壶里自己倒，小心别碰翻我第三排的灰绿色烧杯——那是刚提纯的『蚀变』酸灰水，滴在靴子上，你那双穿了三年的破皮靴明天就会风化成一撮灰。”",
+      "next": "n1_4"
+    },
+    {
+      "id": "n1_4",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“行啊，被王都学院赶出来的‘见习大学者’，现在连洗靴子的药水都研制出来了。怎么，今天也没人来买你的夜灯油？”",
+      "next": "n1_5"
+    },
+    {
+      "id": "n1_5",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_annoyed",
+      "side": "right",
+      "text": "“什么叫洗靴子药水！还有，我是‘因学术理念分歧主动退学’！这镇上的人只认教会发放的制式祈光石，谁稀罕我用残次『曜弧』铜丝攒出来的便宜灯油……倒是你，兰斯大剑客，押三车木炭才赚几个铜板？下个月房租有着落了？”",
+      "next": "n1_6"
+    },
+    {
+      "id": "n1_6",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_normal",
+      "side": "left",
+      "text": "“别提了。入秋以来商队走得少，连山贼都懒得冒雨出来抢劫。再接不到像样的活儿，我就只能去听镇口那帮教会神父念经领救济黑面包了。”",
+      "next": "n1_7"
+    },
+    {
+      "id": "n1_7",
+      "type": "narration",
+      "text": "艾琳嘴角一翘，从柜台底下摸出一张沾着泥印的委托字据，两根手指夹着晃了晃。",
+      "next": "n1_8"
+    },
+    {
+      "id": "n1_8",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_smug",
+      "side": "right",
+      "text": "“那你可算来对时候了。喏，半个钟头前北坡矿工老托马斯塞进门缝的急活——跑一趟北坡那座废弃的三号矿坑，把他们今天下午挖出来的一块石头搬走，趁天黑前扔进后山乱石涧。报酬是这个数。”",
+      "next": "n1_9"
+    },
+    {
+      "id": "n1_9",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_surprised",
+      "side": "left",
+      "text": "“十枚银币？搬一块石头？老托马斯平时去酒馆连半品脱麦酒都要赊账，什么时候变得这么阔绰了？”",
+      "next": "n1_10"
+    },
+    {
+      "id": "n1_10",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "right",
+      "text": "“因为那群矿工被吓坏了。据老托马斯说，那是一块只有拳头大的暗黑多面体铁石，镐头敲上去连个白印都没有。最邪门的是——他们把石头放在木桌上吃晚饭时，桌上的铁钉和锡勺全都自己立了起来，隔着一寸空气绕着石头慢吞吞地转圈。”",
+      "next": "n1_11"
+    },
+    {
+      "id": "n1_11",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_normal",
+      "side": "left",
+      "text": "“失控的天然律石？难怪他们不敢碰。按《四柱条例》，私藏未登记的律石可是要被教会圣骑士抓去审问的。”",
+      "next": "n1_12"
+    },
+    {
+      "id": "n1_12",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_excited",
+      "side": "right",
+      "text": "“重点就在这儿！老托马斯刚走没多久，我就看见一名穿着白银胸甲的教会见习圣骑士骑马进了镇，正挨家挨户打听北坡的动静。你现在从后巷抄近道上去，赶在教会的人封锁矿坑前把石头处理掉，这十枚银币咱们三七分——你七我三！”",
+      "next": "n1_13"
+    },
+    {
+      "id": "n1_13",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“只是递张字据就抽三成，你比王都的税官还黑。不过……既然教会的人已经进镇了，这趟活儿怕是没那么容易善了。”",
+      "next": "n1_choice"
+    },
+    {
+      "id": "n1_choice",
+      "type": "choice",
+      "prompt": "【分支抉择 1】天色将暗，出发前往北坡矿坑前，你打算向艾琳确认什么？",
+      "options": [
+        {
+          "text": "【情报向】“十枚银币可不好拿——老实交代，你是不是已经偷跑去看过了？还测出了什么怪事？”",
+          "set_flags": { "ch0_listened_to_erin": true },
+          "set_intel": { "boss_warden_weakness_known": true, "boss_warden_weak_combo": ["G", "W"] },
+          "toast": "已获取情报：核契圣甲惧怕「重渊(G) + 蚀变(W)」融合法阵（熵寂深渊）！",
+          "next": "n1a_1"
+        },
+        {
+          "text": "【武技向】“那些长篇大论留着你写论文吧，天快黑透了。帮我把剑刃抹点你那瓶‘雷鸣油’，再加块配重铁就行。”",
+          "set_flags": { "ch0_prepared_blade": true },
+          "set_modifiers": { "player_start_force": { "G": 25, "E": 25, "S": 0, "W": 0 } },
+          "toast": "战前备战完成：开局炼金法池自带 G+25、E+25 预充能（50/100）！",
+          "next": "n1b_1"
+        }
+      ]
+    },
+    {
+      "id": "n1a_1",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_flustered",
+      "side": "right",
+      "text": "“……也就趁老托马斯来报信的时候，让他刮了一点石粉带回来而已！你那是什么眼神，我这是严谨的炼金观测！”",
+      "next": "n1a_2"
+    },
+    {
+      "id": "n1a_2",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“我就知道。说吧，艾琳学者，你的‘严谨观测’算出什么来了？要是撞上那个教会圣骑士，我总得知道自己手里拿的是什么烫手山芋。”",
+      "next": "n1a_3"
+    },
+    {
+      "id": "n1a_3",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "right",
+      "text": "“那点石粉根本不属于教会定义的任何一种单神律——它同时在吞吐至少四种截然相反的力场。而且我顺便算了一下今天进镇那个圣骑士身上的制式『核契』重甲。”",
+      "next": "n1a_4"
+    },
+    {
+      "id": "n1a_4",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_smug",
+      "side": "right",
+      "text": "“教会总吹嘘他们的『核契（强核力 S）』圣甲是由神明赐福、在极近距离下绝对锁死一切斩击的不朽之盾。但我在学院翻禁书时算过：越是靠强力死死绷紧的晶格结构，对内部应力就越敏感。”",
+      "next": "n1a_5"
+    },
+    {
+      "id": "n1a_5",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "right",
+      "text": "“万一你真跟那个铁罐头交上手，别傻乎乎地硬砍。想办法把『重渊（引力 G）』的沉重压迫和『蚀变（弱核力 W）』的衰变侵蚀揉进同一个法阵里——一边压垮支撑，一边从内部蚀穿锁链，那身圣甲就会像酥饼一样整片崩开！”",
+      "next": "n1a_6"
+    },
+    {
+      "id": "n1a_6",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_normal",
+      "side": "left",
+      "text": "“重压加蚀变……虽然听不懂你的算学，但意思就是‘先压住再从里头锈穿’对吧？记下了。另外，把我桌上那瓶备用的酸灰粉也带上。”",
+      "next": "n2_1"
+    },
+    {
+      "id": "n1b_1",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_annoyed",
+      "side": "right",
+      "text": "“真是个毫无求知欲的莽夫！这可是足以颠覆王都炼金学会的异常样本……算了算了，把剑递过来。”",
+      "next": "n1b_2"
+    },
+    {
+      "id": "n1b_2",
+      "type": "narration",
+      "fx": "blade_glow",
+      "text": "金属摩擦的脆响。艾琳取下一小管泛着苍蓝电火花的油脂涂在兰斯的剑槽上，又将一枚暗沉的重铁配重片卡进剑格凹槽。剑身顿时发出一声低沉的嗡鸣，蓝紫两色微光在刃口一闪而逝。",
+      "next": "n1b_3"
+    },
+    {
+      "id": "n1b_3",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_normal",
+      "side": "right",
+      "text": "“给你抹了一管高浓度的『曜弧（电磁 E）』残油，剑格里压了『重渊（引力 G）』沉铁片。拔剑的第一轮交锋就能直接引出半座法阵的共鸣量——弄坏了我的配重片可要照价赔！”",
+      "next": "n1b_4"
+    },
+    {
+      "id": "n1b_4",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“谢了，从你那三成抽成里扣。等我回来热好麦茶就行。”",
+      "next": "n2_1"
+    },
+    {
+      "id": "n2_1",
+      "type": "narration",
+      "bg": "bg_mine_entrance_nightfall",
+      "location": "第二场 · 北坡旧矿坑口（暮色雾气）",
+      "clear_portraits": true,
+      "text": "兰斯沿着泥泞的矿道走入荒废木棚。昏暗中，翻倒的木桌上静静躺着一块暗黑色正十二面体矿石；十几颗铁砂与碎石悬浮在它周身一寸的半空中，沿着精密的椭圆轨道缓慢公转，宛如一圈微缩的深紫星环。远处地平线尽头，大统合尖塔的黑色剪影隐没在雨雾里。",
+      "next": "n2_2"
+    },
+    {
+      "id": "n2_2",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_serious",
+      "side": "left",
+      "text": "“……老托马斯倒没撒谎。连固定在桌板上的铁钉都被拔出来半寸，这东西周围的『重渊』场完全乱套了。”",
+      "next": "n2_3"
+    },
+    {
+      "id": "n2_3",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_normal",
+      "side": "left",
+      "text": "“管你是什么远古邪物，换了银币都得去乱石涧底躺着。走吧。”",
+      "next": "n2_4"
+    },
+    {
+      "id": "n2_4",
+      "type": "narration",
+      "fx": "four_force_flash",
+      "unlock_archives": ["archive_black_stone"],
+      "text": "就在厚麻布触碰到黑石的一刹那，悬浮砂砾骤然停滞！黑石像一滴落入热铁的水银般瞬间液化，顺着兰斯的掌心纹路无声没入——深紫(G)、苍蓝(E)、炽红(S)、幽绿(W)四道细微如发丝的流光在他右臂血管下一闪而逝！",
+      "next": "n2_5"
+    },
+    {
+      "id": "n2_5",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_shocked",
+      "side": "left",
+      "text": "“……嘶！什么鬼东西？！”",
+      "next": "n2_6"
+    },
+    {
+      "id": "n2_6",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_serious",
+      "side": "left",
+      "text": "“不疼，倒像是冬天摸了带电的铁门把手……等等，这种感觉是怎么回事？我能‘听’见脚下岩层的重量，还有空气里雨滴摩擦的电意……”",
+      "next": "n2_7"
+    },
+    {
+      "id": "n2_7",
+      "type": "narration",
+      "text": "沉稳而有规律的金属脚步声踏碎泥水，由远及近。年轻的教会见习圣骑士卡西乌斯提着风灯走上矿坡——他身上的白银胸甲擦拭得一尘不染，战靴却沾满连日奔波的泥点，腰间的黄铜律令感测仪正微微震颤。",
+      "next": "n2_8"
+    },
+    {
+      "id": "n2_8",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_polite",
+      "side": "right",
+      "text": "“晚安，旅人。我是驻守东境第三巡逻队的见习圣骑士卡西乌斯。天色已晚，北坡矿区已被教会列为临时戒严区，请——”",
+      "next": "n2_9"
+    },
+    {
+      "id": "n2_9",
+      "type": "narration",
+      "fx": "compass_alarm",
+      "text": "卡西乌斯腰间的黄铜感测仪突然爆出一串刺耳的尖鸣，指针疯狂左右摇摆，最后死死指向兰斯垂在身侧的右手！",
+      "next": "n2_10"
+    },
+    {
+      "id": "n2_10",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_stern",
+      "side": "right",
+      "text": "“……感测仪的四根读针同时过载？！你刚才在这座木棚里碰了什么？你身上一共混杂了几种律令波动？！”",
+      "next": "n2_11"
+    },
+    {
+      "id": "n2_11",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_normal",
+      "side": "left",
+      "text": "“只是受人之托上来收点废铁而已，骑士大人。你那破铜表怕是淋了雨生锈了吧。”",
+      "next": "n2_12"
+    },
+    {
+      "id": "n2_12",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_stern",
+      "side": "right",
+      "text": "“感测仪由大圣堂首席工匠校准，绝不会出错！依《四柱条例》第七款：凡私自接触无铭异物、或体内呈现双律以上混杂征兆者，皆属高危失控源。请你立刻卸下武器，随我回灰岩镇驿站接受收缴与隔离审查！”",
+      "next": "n2_13"
+    },
+    {
+      "id": "n2_13",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“进你们教会的隔离审查室，怕是十天半个月都见不着太阳——更别提我手里的货现在连我自己都交不出来了。”",
+      "next": "n2_choice"
+    },
+    {
+      "id": "n2_choice",
+      "type": "choice",
+      "prompt": "【分支抉择 2】卡西乌斯的手已经握紧剑柄，圣甲上的红光正在汇聚，你将如何应对？",
+      "options": [
+        {
+          "text": "【套话与试探】“别那么紧张，小骑士。石头刚才已经融进我手里了……你们教会大老远跑到荒矿坑，真只是为了‘例行条例’？”",
+          "set_flags": { "ch0_questioned_cassius": true },
+          "set_modifiers": { "boss_start_armor_multiplier": 0.85 },
+          "toast": "心理动摇生效：卡西乌斯心神分神，初始『核契圣甲』减伤强度降至 85%！",
+          "next": "n2a_1"
+        },
+        {
+          "text": "【干脆亮剑】“拿钱办事，替雇主保密。想从佣兵手里强抢东西，按老规矩——先问问我的剑答不答应。”",
+          "set_flags": { "ch0_challenged_directly": true },
+          "toast": "正面宣战：卡西乌斯全神贯注迎战（圣甲保持 100% 强度）！",
+          "next": "n2b_1"
+        }
+      ]
+    },
+    {
+      "id": "n2a_1",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_surprised",
+      "side": "right",
+      "text": "“融进手里？怎么可能，未经圣堂切割的原石一旦入体，常人当场就会被互斥的律令撕碎……你到底是什么人？”",
+      "next": "n2a_2"
+    },
+    {
+      "id": "n2a_2",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_normal",
+      "side": "left",
+      "text": "“一个混口饭吃的灰岩镇佣兵罢了。倒是你，靴子上的红泥是百里外赤水河谷的土吧？连夜赶路三天，连歇脚的时间都没有就直奔这座荒矿坑——教会在害怕什么？”",
+      "next": "n2a_3"
+    },
+    {
+      "id": "n2a_3",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_hesitant",
+      "side": "right",
+      "text": "“……教会从不畏惧任何事！只是……近半个月来，从北境冰原到你们这片边陲丘陵，十七座深层矿脉同时挖出了这种让感测仪失灵的黑石。主教大人严令必须在它们引发灾厄前全部封存……”",
+      "next": "n2a_4"
+    },
+    {
+      "id": "n2a_4",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_stern",
+      "side": "right",
+      "text": "“我不该与你多言！既然异物已与你融合，为了不让灰岩镇被失控的律令波及，我只能先将你制服带走。得罪了！”",
+      "next": "n2_launch"
+    },
+    {
+      "id": "n2b_1",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_stern",
+      "side": "right",
+      "text": "“为了十几个银币，就要对抗守护大陆千年的四柱神律吗？我不明白你们这些佣兵的想法。”",
+      "next": "n2b_2"
+    },
+    {
+      "id": "n2b_2",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“神律管不管得着一千年我不知道，但今晚拿不到尾款，我明天就得喝西北风。放马过来吧，见习骑士！”",
+      "next": "n2b_3"
+    },
+    {
+      "id": "n2b_3",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_serious",
+      "side": "right",
+      "text": "“既如此——见习圣骑士卡西乌斯，奉律令之名讨教！放心，我会控制力道，绝不伤你性命，但也绝不退让半步！”",
+      "next": "n2_launch"
+    },
+    {
+      "id": "n2_launch",
+      "type": "narration",
+      "fx": "battle_flash",
+      "text": "雨夜雾气在刀光与炽红圣甲的碰撞间轰然炸开——兰斯脚下浮现出四色交织的炼金法池光环，3D 魔武对决正式打响！",
+      "next": "n2_combat"
+    },
+    {
+      "id": "n2_combat",
+      "type": "start_combat",
+      "encounter_id": "ch0_boss_warden",
+      "on_victory_weakness": "n4a_1",
+      "on_victory_normal": "n4b_1",
+      "on_defeat": "n4c_1"
+    }
+  ]
+}

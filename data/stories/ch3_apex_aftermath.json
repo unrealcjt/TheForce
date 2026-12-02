@@ -1,0 +1,352 @@
+{
+  "scene_id": "ch3_apex_aftermath",
+  "title": "第三幕终章 · 终极抉择",
+  "background": "bg_spire_apex_core",
+  "start_node": "c3a_sync_1",
+  "nodes": [
+    {
+      "id": "c3a_sync_1",
+      "type": "narration",
+      "bg": "bg_spire_apex_core",
+      "location": "第三幕终章 · 塔顶大统一核心 — 银面碎裂",
+      "clear_portraits": true,
+      "fx": "four_force_flash",
+      "set_flags": { "ch3_archivist_unmasked": true, "ch3_perfect_calibration": true },
+      "unlock_archives": ["archive_archivist_unmasked"],
+      "toast": "★ 已解锁终局核心档案：《面具之下 · 百年守望者》",
+      "text": "随着最后一道四力大统一共鸣在星穹下轰然合鸣，沉默司铎脸上那副承载了一百年孤寂的银白几何面具咔嚓一声彻底崩裂，化作点点银尘飘散在星光里。狂暴的四色轨道环骤然停歇，温顺地悬停在半空。烟尘散尽处，露出的并非冷酷神明，而是一张布满岁月风霜、双眸疲惫却透着深深释然的人类面容。",
+      "next": "c3a_unmasked_1"
+    },
+    {
+      "id": "c3a_win_1",
+      "type": "narration",
+      "bg": "bg_spire_apex_core",
+      "location": "第三幕终章 · 塔顶大统一核心 — 残响落幕",
+      "clear_portraits": true,
+      "fx": "repulsion_burst",
+      "set_flags": { "ch3_archivist_unmasked": true },
+      "unlock_archives": ["archive_archivist_unmasked"],
+      "toast": "已解锁档案：《面具之下 · 百年守望者》",
+      "text": "四枚元素晶核依次黯淡。沉默司铎将校准权杖轻轻点地，缓缓抬起戴着黑手套的右手，亲手摘下了早已布满裂纹的银白面具。在璀璨的大统一核心光芒下，露出一张饱经百年孤守、沧桑而平和的人类脸庞。",
+      "next": "c3a_unmasked_1"
+    },
+    {
+      "id": "c3a_unmasked_1",
+      "type": "dialogue",
+      "speaker": "沉默司铎",
+      "portrait": "archivist_unmasked",
+      "side": "right",
+      "text": "“……真久违啊。整整一百零三年，这是我第一次不隔着冰冷的银面具，直接看见活着的人站在我面前。”",
+      "next": "c3a_unmasked_2"
+    },
+    {
+      "id": "c3a_unmasked_2",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_serious",
+      "side": "left",
+      "text": "“你也没比咱们多长两只手嘛。一个活生生的人，在这鬼地方顶着四种宇宙基本力的反噬坐了一百年……值得吗？”",
+      "next": "c3a_unmasked_3"
+    },
+    {
+      "id": "c3a_unmasked_3",
+      "type": "dialogue",
+      "speaker": "沉默司铎",
+      "portrait": "archivist_unmasked",
+      "side": "right",
+      "text": "“当我偶尔透过观测棱镜，看见山脚下的边陲小镇还在升起炊烟、铁匠在打铁、有人为了十枚银币吵吵闹闹的时候……我觉得值。只是，我的力气终于用完了。”",
+      "next": "c3a_unmasked_4"
+    },
+    {
+      "id": "c3a_unmasked_4",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "left",
+      "text": "“大统一核心的控制台已经向兰斯掌心的四环烙印敞开了！但负载读数太高了——重启新律会瞬间冲毁教会千年的认知屏障；若强行由一个人接手维系旧律，那个人就会变成下一位被永远锁在塔顶的司铎……”",
+      "next": "c3a_branch_true_hint"
+    },
+    {
+      "id": "c3a_branch_true_hint",
+      "type": "branch",
+      "branches": [
+        { "condition": { "true_ending_eligible": true }, "next": "c3a_true_hint_yes" },
+        { "default": true, "next": "c3a_true_hint_no" }
+      ]
+    },
+    {
+      "id": "c3a_true_hint_yes",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_polite",
+      "side": "left",
+      "fx": "four_force_flash",
+      "text": "“等一下！兰斯——刚才战中我们四人同时向你注入原质的时候，我清楚地感觉到核心的抖动停了一瞬！引力、电磁、强核、弱核……如果由我们四个分担四极负载，而你居中完成调和，我们根本不需要任何人独自留在塔顶！”",
+      "next": "c3a_true_hint_yes2"
+    },
+    {
+      "id": "c3a_true_hint_yes2",
+      "type": "dialogue",
+      "speaker": "沉默司铎",
+      "portrait": "archivist_unmasked",
+      "side": "right",
+      "text": "“……百年前我的同伴全死在了内斗里，我从未想过，竟然会有人把五颗彼此信任的心一同带到塔顶。来吧，兰斯——所有真相与道路都已摆在你眼前，请说出你的『大统一之声』。”",
+      "next": "c3a_final_choice"
+    },
+    {
+      "id": "c3a_true_hint_no",
+      "type": "dialogue",
+      "speaker": "沉默司铎",
+      "portrait": "archivist_unmasked",
+      "side": "right",
+      "text": "“时间到了，无铭调律者。核心的坍缩无法再拖延——是将旧时代的宗教外衣连根粉碎，还是接过我的斗篷替世人再守百年安宁？由你来做最后的决断吧。”",
+      "next": "c3a_final_choice"
+    },
+    {
+      "id": "c3a_final_choice",
+      "type": "choice",
+      "prompt": "站在大统一核心前，你决定如何书写旧纪大陆的未来？",
+      "options": [
+        {
+          "text": "★【真・隐藏结局】结局三《归于日常》：五人协作分担四力负载，将崩毁延迟数百年，一起回灰岩镇继续那间吵吵闹闹的炼金杂货铺！",
+          "condition": { "true_ending_eligible": true },
+          "set_flags": { "ch3_ending": "everyday" },
+          "record_ending": "ending_everyday",
+          "unlock_archives": ["archive_ending_everyday"],
+          "toast": "★ 已达成真・隐藏结局《归于日常》！解锁终局档案与通关徽章！",
+          "next": "c3_end3_1"
+        },
+        {
+          "text": "【结局一】《新律黎明》：以大统一禁阵强行重启校准，粉碎千年宗教谎言，让人类直面真正的宇宙法则！",
+          "set_flags": { "ch3_ending": "new_dawn" },
+          "record_ending": "ending_new_dawn",
+          "unlock_archives": ["archive_ending_new_dawn"],
+          "toast": "已达成结局一《新律黎明》！解锁终局档案与通关徽章！",
+          "next": "c3_end1_1"
+        },
+        {
+          "text": "【结局二】《温柔的谎言》：接替沉默司铎之位，以自身四力维系旧世界平静，独自在星空下守望下一个百年。",
+          "set_flags": { "ch3_ending": "gentle_lie" },
+          "record_ending": "ending_gentle_lie",
+          "unlock_archives": ["archive_ending_gentle_lie"],
+          "toast": "已达成结局二《温柔的谎言》！解锁终局档案与通关徽章！",
+          "next": "c3_end2_1"
+        }
+      ]
+    },
+    {
+      "id": "c3_end1_1",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_serious",
+      "side": "left",
+      "fx": "four_force_flash",
+      "text": "“够了，一百年的温柔牢笼已经够久了。人不能永远活在假神明编出来的摇篮里——就算摔疼了，也该自己睁开眼看看脚下的世界到底是怎么转的！”",
+      "next": "c3_end1_2"
+    },
+    {
+      "id": "c3_end1_2",
+      "type": "narration",
+      "fx": "battle_flash",
+      "text": "兰斯将右手狠狠按进大统一核心中央！四色行星轨道环轰然合而为一，一道璀璨到照亮整个旧纪大陆的银白极光冲破云层！远方王都大圣堂的钟楼、各地骑士团的圣甲夹层、乃至每一个炼金工坊的仪表同时亮起精密的几何刻度——「四柱神律」的神学伪装在黎明前彻底粉碎，局域物理常数被强行重置为崭新的稳态！",
+      "next": "c3_end1_3"
+    },
+    {
+      "id": "c3_end1_3",
+      "type": "dialogue",
+      "speaker": "沉默司铎",
+      "portrait": "archivist_unmasked",
+      "side": "right",
+      "text": "“……好耀眼的光。或许你是对的，年轻人。我的时代已经结束，剩下的动荡与黎明……就交由不再蒙着眼睛的你们去亲手丈量吧。”",
+      "next": "c3_end1_4"
+    },
+    {
+      "id": "c3_end1_4",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_excited",
+      "side": "left",
+      "text": "“快看地平线，兰斯！第一缕朝阳照在不再伪装成圣殿的黑曜石尖塔上了！从今天起，没有任何一篇探索真理的论文会被冠上异端罪名了——走吧，整个新纪元都在等我们去写下第一页！”",
+      "next": "c3_end1_final"
+    },
+    {
+      "id": "c3_end1_final",
+      "type": "ending",
+      "ending_id": "ending_new_dawn",
+      "title": "全剧终 · 结局一《新律黎明》",
+      "summary": "你以「大统一奇点」强行重启了尖塔校准引擎，亲手粉碎了维系千年的「四柱神律」宗教外衣。在短暂的震荡之后，艾琳重构了皇家炼金学院，雷恩与薇拉开启了工业与星轨实证纪元，卡西乌斯率领新一代骑士团转而守护普通人而非教条。人类终于昂首步入直面宇宙物理法则的新纪元。\n\n[color=#6ef0a0]★ 已解锁终局档案：《结局一 · 新律黎明》与通关徽章！[/color]\n[color=#f8d478]提示：开启多周目（保留图鉴与档案）或重战沉默司铎，集齐真相档案与高同伴信赖度还可解锁真・隐藏结局《归于日常》！[/color]"
+    },
+    {
+      "id": "c3_end2_1",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_serious",
+      "side": "left",
+      "text": "“……我只是个边陲佣兵，不懂什么宏伟的新纪元。我只知道，要是明天太阳升起来时王都乱成一锅粥、教会和领主打成一片，灰岩镇的老托马斯和杂货铺的生意就全完了。”",
+      "next": "c3_end2_2"
+    },
+    {
+      "id": "c3_end2_2",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "fx": "four_force_flash",
+      "text": "“把斗篷给我吧，老爷子。这桩守护一百年太平的押镖活儿……报酬虽然寒酸了点，但总得有人接单。艾琳，下塔以后替我把杂货铺开大点，别再把药锅煮糊了！”",
+      "next": "c3_end2_3"
+    },
+    {
+      "id": "c3_end2_3",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "right",
+      "text": "“笨蛋兰斯……你以为自己是谁啊，说留下来就留下来……好吧。那你可千万别在塔顶睡死过去——只要我还有一口气，我就一定会算出把你从那座破引擎里换出来的算式！”",
+      "next": "c3_end2_4"
+    },
+    {
+      "id": "c3_end2_4",
+      "type": "narration",
+      "text": "前任司铎微笑着化作银辉消散在星海之中。黑曜石外门再次落锁，灰岩镇的水井恢复平静，锈蚀的铁桥重归安稳。世人依旧在炉火旁传诵着「四柱神律」的古老传说——只有极少数知情者，会在每一个细雨黄昏抬头望向远方漆黑的尖塔顶端，向那位替人间守望星轨的佣兵举起一杯温热的麦茶。",
+      "next": "c3_end2_final"
+    },
+    {
+      "id": "c3_end2_final",
+      "type": "ending",
+      "ending_id": "ending_gentle_lie",
+      "title": "全剧终 · 结局二《温柔的谎言》",
+      "summary": "你接过了沉默司铎的斗篷，以自身全四力调和之躯稳住了濒临崩毁的校准引擎。大陆躲过了信仰崩塌的动荡，灰岩镇与万千城镇如常迎来了安宁的晨光。你成为新一任守望星空的司铎，独自背负起温柔的秘密，守望下一个百年。\n\n[color=#6ef0a0]★ 已解锁终局档案：《结局二 · 温柔的谎言》与通关徽章！[/color]\n[color=#f8d478]提示：开启多周目（保留图鉴与档案）或重战沉默司铎，集齐真相档案与高同伴信赖度还可解锁真・隐藏结局《归于日常》！[/color]"
+    },
+    {
+      "id": "c3_end3_1",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "fx": "four_force_flash",
+      "text": "“掀翻整个世界太累，一个人坐一百年冷板凳又太傻——既然核心需要四种基本力同时稳压，那咱们五个刚好凑齐一桌！各位，愿不愿意跟我一起接下这单分期付款的大活儿？”",
+      "next": "c3_end3_2"
+    },
+    {
+      "id": "c3_end3_2",
+      "type": "dialogue",
+      "speaker": "薇拉",
+      "portrait": "vera_normal",
+      "side": "right",
+      "text": "“以王都占星院观测长之名——『重渊』引力锚点，由我接管。”",
+      "next": "c3_end3_3"
+    },
+    {
+      "id": "c3_end3_3",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_smirk",
+      "side": "right",
+      "text": "“工坊首席猎手从不推辞好项目——『曜弧』电磁回路，归我维护！”",
+      "next": "c3_end3_4"
+    },
+    {
+      "id": "c3_end3_4",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_polite",
+      "side": "right",
+      "text": "“不再为了教条，而是为了真正想守护的人——『核契』稳态锁链，我来承重！”",
+      "next": "c3_end3_5"
+    },
+    {
+      "id": "c3_end3_5",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_excited",
+      "side": "left",
+      "text": "“那最后一枚『蚀变』衰变校准器就交给我这名被除名的天才学徒啦！五人并网启动——把物理崩毁整整推迟三百年，留给后人一步一步真正读懂这个世界！”",
+      "next": "c3_end3_6"
+    },
+    {
+      "id": "c3_end3_6",
+      "type": "narration",
+      "fx": "four_force_flash",
+      "text": "五道流光在塔顶交织成前所未有的五芒大统一谐振环！大统一核心发出一声温柔如叹息般的悦耳钟鸣，四道失衡的行星轨道稳稳归位并转入低耗自持模式。沉默司铎看着相视而笑的五人，卸下百年的重担，在黎明第一缕微风中安然闭上了双眼。",
+      "next": "c3_end3_shop_1"
+    },
+    {
+      "id": "c3_end3_shop_1",
+      "type": "narration",
+      "bg": "bg_alchemy_shop_dusk",
+      "location": "尾声 · 灰岩镇 · 艾琳的杂货炼金铺（暮色细雨）",
+      "clear_portraits": true,
+      "text": "半个月后，灰岩镇再次下起了连绵秋雨。木门上的旧铜铃“叮当”一响，带进一股熟悉的湿润冷风。柜台后堆着刚从王都寄来的占星图、工坊铜丝、骑士团的免审公文，以及——又一次冒出焦糊黑烟的炼金药锅。",
+      "next": "c3_end3_shop_2"
+    },
+    {
+      "id": "c3_end3_shop_2",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“……外头这雨下得跟漏了天似的。艾琳，炉子上还有热水吗？刚替卡西乌斯和雷恩押完两车新式校准灯油，骨头缝里都是铁锈味。”",
+      "next": "c3_end3_shop_3"
+    },
+    {
+      "id": "c3_end3_shop_3",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_normal",
+      "side": "right",
+      "text": "“左手边陶壶里自己倒！对了——老托马斯刚刚又塞进来一张新委托，说后山河谷发现了块会自己哼歌的怪石头，报酬十二枚银币，咱们还是老规矩，你七我三！”",
+      "next": "c3_end3_shop_4"
+    },
+    {
+      "id": "c3_end3_shop_4",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_normal",
+      "side": "left",
+      "text": "“……行吧。等我喝完这杯热麦茶，咱们就出发。”",
+      "next": "c3_end3_final"
+    },
+    {
+      "id": "c3_end3_final",
+      "type": "ending",
+      "ending_id": "ending_everyday",
+      "title": "全剧终 · 真・隐藏结局《归于日常》",
+      "summary": "你集齐了贯穿全剧的物理真相与同伴深厚羁绊，没有选择摧毁旧世或独自赴死，而是与艾琳、卡西乌斯、雷恩、薇拉五人分担四力负载，将尖塔引擎稳入三百年的温和过渡期，让人类得以在平和与烟火气中一步步揭开宇宙法则的面纱。\n\n而在所有波澜之后，灰岩镇杂货铺的铜铃依旧清脆，炉火上的麦茶依旧温热。\n\n[color=#6ef0a0]★ 恭喜达成《TheForce》真・隐藏结局《归于日常》！全剧主线完美闭环！[/color]"
+    },
+    {
+      "id": "c3a_defeat_1",
+      "type": "narration",
+      "bg": "bg_spire_apex_core",
+      "location": "第三幕 · 塔顶边缘 — 四力屏障暂退",
+      "clear_portraits": true,
+      "set_intel": { "ch3_archivist_protocol_known": true },
+      "toast": "已解锁终局校准协议：二阶用双力融合阵破幕 → 三阶用「大统一奇点」或 2 次双力融合震碎银面具！",
+      "text": "四力交汇的恐怖余波震碎了平台边缘的石砖！千钧一发之际，卡西乌斯、薇拉、雷恩与艾琳同时撑起四色力场护住兰斯撤回廊桥。沉默司铎并未追击，只是静静立在星环光晕下等待着下一轮交锋。",
+      "next": "c3a_defeat_2"
+    },
+    {
+      "id": "c3a_defeat_2",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "right",
+      "text": "“他的招式规律我都记下来了！躲过引力井和连雷，用右键弹反他的弱核衰变斩攒核契(S)；到了二阶残响护幕用双力融合阵破盾，三阶终局临界就借着我们四人的协战共鸣，直接砸出『大统一奇点』或两重双力融合！”",
+      "next": "c3a_defeat_3"
+    },
+    {
+      "id": "c3a_defeat_3",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“明白！刚才只是热身——喘口气，这就回去把那副银面具敲下来！”",
+      "next": "c3a_defeat_end"
+    },
+    {
+      "id": "c3a_defeat_end",
+      "type": "ending",
+      "title": "第三幕 · 战败重整《再叩星穹》",
+      "summary": "面对集齐四大基本力全招式的「沉默司铎 · 大统一残响」暂时退守廊桥。艾琳已将完整的终局校准协议常驻显示在战斗 HUD 顶部，且四位同伴将在战中按血量阶段陆续为你注入四力协战共鸣。\n\n[color=#6ef0a0]★ 点击下方「重返塔顶核心 · 再战沉默司铎」即可立刻再战！[/color]"
+    }
+  ]
+}

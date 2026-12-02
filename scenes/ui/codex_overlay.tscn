@@ -1,0 +1,106 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/codex_overlay.gd" id="1_codex"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_codex_panel"]
+content_margin_left = 26.0
+content_margin_top = 22.0
+content_margin_right = 26.0
+content_margin_bottom = 22.0
+bg_color = Color(0.055, 0.06, 0.10, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.58, 0.48, 0.86, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="CodexOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_codex")
+
+[node name="DimBg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.04, 0.72)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(920, 580)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_codex_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderRow" type="HBoxContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Center/Panel/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.86, 0.58, 1)
+theme_override_font_sizes/font_size = 24
+text = "四力炼金法典与情报档案（Codex）"
+
+[node name="CloseButton" type="Button" parent="Center/Panel/VBox/HeaderRow"]
+custom_minimum_size = Vector2(110, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "关闭 [Esc]"
+
+[node name="TabRow" type="HBoxContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FormationsTab" type="Button" parent="Center/Panel/VBox/TabRow"]
+custom_minimum_size = Vector2(200, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "四力法阵图鉴 (11)"
+
+[node name="ArchivesTab" type="Button" parent="Center/Panel/VBox/TabRow"]
+custom_minimum_size = Vector2(200, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "世界与异变档案"
+
+[node name="StatusTab" type="Button" parent="Center/Panel/VBox/TabRow"]
+custom_minimum_size = Vector2(200, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "人物与黑板状态"
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ContentLabel" type="RichTextLabel" parent="Center/Panel/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.92, 0.93, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+bbcode_enabled = true
+fit_content = true
+scroll_active = false

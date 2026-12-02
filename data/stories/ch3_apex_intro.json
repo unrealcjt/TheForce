@@ -1,0 +1,203 @@
+{
+  "scene_id": "ch3_apex_intro",
+  "title": "第三幕终章 · 大统一之声",
+  "background": "bg_spire_apex_core",
+  "start_node": "c3_entry",
+  "nodes": [
+    {
+      "id": "c3_entry",
+      "type": "narration",
+      "bg": "bg_spire_apex_core",
+      "location": "第三幕终章 · 黑曜石尖塔顶端 · 大统一核心",
+      "clear_portraits": true,
+      "unlock_archives": ["archive_apex_core"],
+      "fx": "four_force_flash",
+      "toast": "已解锁终章档案：《大统一核心与四色星环》",
+      "text": "升空石台在低沉的共振中停稳。众人踏出拱门的刹那，连呼吸都几乎停滞——中世纪圣殿般的黑曜石穹顶已大片剥落碎裂，露出头顶浩瀚无垠的深蓝星穹。而在镜面般的圆形校准平台正中，一颗宛如微缩恒星的高维物理核心正静静悬浮，四道深紫、苍蓝、炽红、幽绿的行星轨道环绕其缓慢倾转，将整座塔顶映照得既冰冷又庄严。",
+      "next": "c3_arrive_1"
+    },
+    {
+      "id": "c3_arrive_1",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_shocked",
+      "side": "left",
+      "text": "“这就是……『大统合尖塔』真正的顶端？没有神像，没有祭坛，只有一颗以引力、电磁、强核与弱核为齿轮的星球级校准引擎……三年前我在禁书库拓片上读到的那句话，原来字字属实！”",
+      "next": "c3_arrive_2"
+    },
+    {
+      "id": "c3_arrive_2",
+      "type": "dialogue",
+      "speaker": "薇拉",
+      "portrait": "vera_serious",
+      "side": "right",
+      "text": "“核心的轨道倾角已经出现肉眼可见的抖动。占星院测到的东境引力偏移，正是这四道轨道环即将失谐的倒计时……留给这片大陆的时间，恐怕连一天都不到。”",
+      "next": "c3_arrive_3"
+    },
+    {
+      "id": "c3_arrive_3",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_serious",
+      "side": "right",
+      "text": "“真是疯狂又迷人的造物啊……把整颗星球的底层力学封在一座黑曜石高塔里。不过你看核心光晕下面——那位上个纪元的守望者，已经在等我们了。”",
+      "next": "c3_arch_descend"
+    },
+    {
+      "id": "c3_arch_descend",
+      "type": "narration",
+      "fx": "compass_alarm",
+      "text": "一道柔和而冷冽的苍白光柱自大统一核心垂落。戴着银白几何面具、掌心悬着微缩星环仪的「沉默司铎」自半空缓缓降落在平台另一端，周身四枚代表四大基本力的发光晶核悄然苏醒。",
+      "next": "c3_arch_1"
+    },
+    {
+      "id": "c3_arch_1",
+      "type": "dialogue",
+      "speaker": "沉默司铎",
+      "portrait": "archivist_normal",
+      "side": "right",
+      "text": "“欢迎抵达旧纪大陆最高处，无铭调律者兰斯——以及带着各自执念随你登塔的四位同行者。百年前，我也曾像你们一样，怀着拆穿神学谎言的愤怒站在这里。”",
+      "next": "c3_branch_bond"
+    },
+    {
+      "id": "c3_branch_bond",
+      "type": "branch",
+      "branches": [
+        { "condition": { "flag": "ch0_ending", "equals": "A" }, "next": "c3_bond_truth" },
+        { "default": true, "next": "c3_bond_normal" }
+      ]
+    },
+    {
+      "id": "c3_bond_truth",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_serious",
+      "side": "left",
+      "text": "“司铎阁下，我在灰岩镇矿坑亲眼见识了『核契圣甲』夹层里的银白刻度。既然神明从未存在，教会为何还要用千年的谎言禁锢普通人的求知欲？！”",
+      "next": "c3_arch_2"
+    },
+    {
+      "id": "c3_bond_normal",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_serious",
+      "side": "left",
+      "text": "“废话就免了，百岁老人。灰岩镇的水井在倒流、老铁桥一夜成灰——你躲在塔顶演了一百年神明代理人，现在引擎快散架了，到底怎么收场？”",
+      "next": "c3_arch_2"
+    },
+    {
+      "id": "c3_arch_2",
+      "type": "dialogue",
+      "speaker": "沉默司铎",
+      "portrait": "archivist_normal",
+      "side": "right",
+      "text": "“因为一旦贸然公开四大基本力的操控协议，贪婪的王权与失控的战争将在十年内撕裂整座大陆；而将它封装为敬畏神明的『四柱神律』，我换来了整整一百年无人因物理塌缩而死的和平。”",
+      "next": "c3_arch_3"
+    },
+    {
+      "id": "c3_arch_3",
+      "type": "dialogue",
+      "speaker": "沉默司铎",
+      "portrait": "archivist_normal",
+      "side": "right",
+      "text": "“但我的躯壳与残响已走到尽头。要想接管大统一核心的权限，你必须先在实战中接下我全部四种基本力的残响——证明你不仅能挥剑，更能在一瞬间把引力、电磁、强核与弱核织成同一曲『大统一之声』！”",
+      "next": "c3_lance_answer"
+    },
+    {
+      "id": "c3_lance_answer",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“说到底还是要打一架才能碰控制台对吧？行啊——从灰岩镇十枚银币的破委托一路砍到星空底下，我可没打算在最后一关掉链子。各位，最后一场了，准备怎么配合？”",
+      "next": "c3_choice_resonance"
+    },
+    {
+      "id": "c3_choice_resonance",
+      "type": "choice",
+      "prompt": "面对掌握全部四大基本力残响的「沉默司铎」，你决定如何开启终极之战？",
+      "options": [
+        {
+          "text": "四力同调・全员协战推演：请艾琳、卡西乌斯、雷恩、薇拉同步注入各自原质（解锁终局校准协议 / 开局四力各 +20 = 80/100 / 全员信赖度 +1）",
+          "set_flags": { "ch3_allies_unified_opening": true },
+          "set_intel": { "ch3_archivist_protocol_known": true },
+          "set_modifiers": { "player_start_force": { "G": 20, "E": 20, "S": 20, "W": 20 } },
+          "add_affinity": { "erin": 1, "cassius": 1, "rhein": 1, "vera": 1 },
+          "toast": "★ 全员四力同调生效：已解锁终局校准协议，开局法池 G20/E20/S20/W20（80/100），随时可触发「大统一奇点」！",
+          "next": "c3_opt_unified"
+        },
+        {
+          "text": "星轨电磁压制：由雷恩与薇拉先手干扰塔顶星环，削弱司铎残响护幕并预充磁暴能量（对手护幕 -20% / 开局 G30+E30 / 雷恩&薇拉信赖度 +1）",
+          "set_flags": { "ch3_overclocked_apex": true },
+          "set_intel": { "ch3_archivist_protocol_known": true },
+          "set_modifiers": {
+            "boss_start_armor_multiplier": 0.80,
+            "player_start_force": { "G": 30, "E": 30, "S": 0, "W": 0 }
+          },
+          "add_affinity": { "rhein": 1, "vera": 1 },
+          "toast": "星环干扰生效：司铎护幕强度 -20%，开局预充 G:30 / E:30（60/100），已解锁终局校准协议！",
+          "next": "c3_opt_overclock"
+        },
+        {
+          "text": "破甲斩律・双盾护翼：艾琳与卡西乌斯为你凝炼高浓度核契与蚀变余烬（解锁终局协议 / 开局 G15+E15+S25+W25 = 80/100 / 艾琳&卡西乌斯信赖度 +1）",
+          "set_flags": { "ch3_vanguard_oath": true },
+          "set_intel": { "ch3_archivist_protocol_known": true },
+          "set_modifiers": { "player_start_force": { "G": 15, "E": 15, "S": 25, "W": 25 } },
+          "add_affinity": { "erin": 1, "cassius": 1 },
+          "toast": "双盾护翼生效：开局法池 G15/E15/S25/W25（80/100），兼具双力破幕与大统一奇点启动优势！",
+          "next": "c3_opt_vanguard"
+        }
+      ]
+    },
+    {
+      "id": "c3_opt_unified",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_excited",
+      "side": "left",
+      "fx": "four_force_flash",
+      "text": "“四道原质全部对齐了！兰斯，司铎在二三阶张开残响护幕时，用双力融合阵或『大统一奇点』正面震碎他的面具——我们四个会在平台边缘持续为你输送四力共鸣，你绝不是一个人在战斗！”",
+      "next": "c3_to_combat"
+    },
+    {
+      "id": "c3_opt_overclock",
+      "type": "dialogue",
+      "speaker": "薇拉",
+      "portrait": "vera_serious",
+      "side": "left",
+      "fx": "blade_glow",
+      "text": "“我已与雷恩牵制住外层星环的谐波，他的残响护幕削弱了二成！去吧兰斯，我们会在战中寻找空隙替你灌注四力共鸣！”",
+      "next": "c3_to_combat"
+    },
+    {
+      "id": "c3_opt_vanguard",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_polite",
+      "side": "left",
+      "fx": "four_force_flash",
+      "text": "“我的核契与艾琳的蚀变都已汇入你的剑刃。不论司铎是何等存在，这一战，我们陪你走到最后！”",
+      "next": "c3_to_combat"
+    },
+    {
+      "id": "c3_to_combat",
+      "type": "narration",
+      "fx": "battle_flash",
+      "text": "大统一核心发出宛如远古巨钟般的低鸣，四色轨道环瞬间加速旋转！沉默司铎抬起校准权杖，引力、电磁、强核与弱核四道洪流在浩瀚星空下骤然绽放——最终决战，此刻打响！",
+      "next": "c3_start_combat"
+    },
+    {
+      "id": "c3_start_combat",
+      "type": "start_combat",
+      "encounter_id": "ch3_boss_archivist",
+      "aftermath_story": "res://data/stories/ch3_apex_aftermath.json",
+      "banner": "第三幕最终决战 · 沉默司铎（大统一残响）",
+      "on_victory_weakness": "c3a_sync_1",
+      "on_victory_normal": "c3a_win_1",
+      "on_defeat": "c3a_defeat_1",
+      "banner_victory_weakness": "终章 · 银面碎裂与大统一之声",
+      "banner_victory_normal": "终章 · 百年残响落幕",
+      "banner_defeat": "塔顶边缘 · 四力屏障暂退"
+    }
+  ]
+}

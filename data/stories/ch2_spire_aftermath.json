@@ -1,0 +1,145 @@
+{
+  "scene_id": "ch2_spire_aftermath",
+  "title": "第二幕终章 · 沉默司铎",
+  "background": "bg_spire_hearth_hall",
+  "start_node": "c2a_sync_1",
+  "nodes": [
+    {
+      "id": "c2a_sync_1",
+      "type": "narration",
+      "bg": "bg_spire_hearth_hall",
+      "location": "第二幕真结局 · 校准大厅 — 核心同步",
+      "clear_portraits": true,
+      "fx": "four_force_flash",
+      "set_flags": { "ch2_met_archivist": true, "ch2_core_stabilized": true },
+      "unlock_archives": ["archive_the_archivist"],
+      "toast": "★ 已解锁第二幕核心档案：《沉默司铎与上个纪元的谎言》",
+      "text": "随着最后一道融合法阵稳稳压住暴走的四颗元素核，四律仲裁者·零号没有爆炸，而是缓缓收敛了锋芒，向兰斯伏低了陀螺仪核心。四周粗糙的黑曜石石壁一层层剥落褪去，显露出宛如苍穹星河般冰冷精密的银白色物理算式光幕——",
+      "next": "c2a_archivist_1"
+    },
+    {
+      "id": "c2a_win_1",
+      "type": "narration",
+      "bg": "bg_spire_hearth_hall",
+      "location": "第二幕终章 · 校准大厅 — 强行突破",
+      "clear_portraits": true,
+      "fx": "repulsion_burst",
+      "set_flags": { "ch2_met_archivist": true },
+      "unlock_archives": ["archive_the_archivist"],
+      "toast": "已解锁档案：《沉默司铎与上个纪元的谎言》",
+      "text": "四律仲裁者·零号在剧烈火花中轰然停机坠落。就在硝烟未散的瞬间，校准大厅尽头的六角星门自行开启，一道幽蓝冷静的立体光影自塔顶垂落——",
+      "next": "c2a_archivist_1"
+    },
+    {
+      "id": "c2a_archivist_1",
+      "type": "dialogue",
+      "speaker": "沉默司铎",
+      "portrait": "archivist_normal",
+      "side": "right",
+      "text": "“一百零三年……我原以为在这个被神学教条锁死的时代，再也不会有人能够把引力、电磁、强核与弱核同时织进一座法阵里了。”",
+      "next": "c2a_archivist_2"
+    },
+    {
+      "id": "c2a_archivist_2",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_serious",
+      "side": "left",
+      "text": "“戴着银面具、手里转着四环模型……你就是薇拉说的，上个纪元唯一活下来、却再也没走下尖塔的那位胜者？”",
+      "next": "c2a_archivist_3"
+    },
+    {
+      "id": "c2a_archivist_3",
+      "type": "dialogue",
+      "speaker": "沉默司铎",
+      "portrait": "archivist_normal",
+      "side": "right",
+      "text": "“世人称我为『沉默司铎』。是的——一百年来，是我用残存的躯壳维系着这座地壳校准引擎，也是我默许教会将四大基本力包装成『四柱神律』，好让尚未准备好直面冰冷宇宙法则的人类，再多享受一个世纪的安宁。”",
+      "next": "c2a_archivist_4"
+    },
+    {
+      "id": "c2a_archivist_4",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_shocked",
+      "side": "left",
+      "text": "“所以……教会千年的谎言，竟然是为了掩盖这颗星球的物理常数正在缓慢崩解？！那灰岩镇倒流的井水和风化的铁桥——”",
+      "next": "c2a_archivist_5"
+    },
+    {
+      "id": "c2a_archivist_5",
+      "type": "dialogue",
+      "speaker": "沉默司铎",
+      "portrait": "archivist_normal",
+      "side": "right",
+      "text": "“正是我的大统一残响即将耗尽的征兆。通往塔顶『大统一核心』的升空通道已经为你敞开，无铭调律者兰斯。带上你的同伴与你一路做出的抉择上来吧——”",
+      "next": "c2a_archivist_6"
+    },
+    {
+      "id": "c2a_archivist_6",
+      "type": "dialogue",
+      "speaker": "沉默司铎",
+      "portrait": "archivist_normal",
+      "side": "right",
+      "text": "“是粉碎谎言开启『新律黎明』，是接替我独自守望『温柔的谎言』，还是与这些鲜活的同行者一同寻出第三条路……终局的答案，只在塔顶。”",
+      "next": "c2a_branch_end"
+    },
+    {
+      "id": "c2a_branch_end",
+      "type": "branch",
+      "branches": [
+        { "condition": { "flag": "ch2_core_stabilized", "equals": true }, "next": "c2a_sync_end" },
+        { "default": true, "next": "c2a_win_end" }
+      ]
+    },
+    {
+      "id": "c2a_sync_end",
+      "type": "ending",
+      "next_chapter": "ch3",
+      "title": "第二幕 · 真结局完《四律同步 · 司铎的召唤》",
+      "summary": "你成功在三阶段四律临界态以融合法阵同步稳定了「四律仲裁者·零号」，完整保全了尖塔底层核心，并与全剧幕后人物「沉默司铎」正面对话，揭开了四柱神律与大统合引擎的全部真相！\n\n[color=#6ef0a0]★ 已解锁第二幕核心档案：《沉默司铎与上个纪元的谎言》（Codex 六位核心人物档案已全员点亮！）[/color]\n[color=#f8d478]★ 点击下方「登上第三幕终章《大统一之声》 ▶」直面沉默司铎与三大哲学终局！[/color]"
+    },
+    {
+      "id": "c2a_win_end",
+      "type": "ending",
+      "next_chapter": "ch3",
+      "title": "第二幕 · 常规结局完《强破星门》",
+      "summary": "你凭硬实力击溃了「四律仲裁者·零号」，直面「沉默司铎」并打开了通往塔顶的升空通道。\n\n[color=#f8d478]提示：可直接点击下方「登上第三幕终章《大统一之声》 ▶」，或重战仲裁者零号在三阶四律临界态用融合法阵同步核心触发真结局！[/color]"
+    },
+    {
+      "id": "c2a_defeat_1",
+      "type": "narration",
+      "bg": "bg_spire_hearth_hall",
+      "location": "第二幕 · 壁炉大厅 — 暂退重整",
+      "clear_portraits": true,
+      "set_intel": { "ch2_calibrator_protocol_known": true },
+      "toast": "艾琳已补全三阶段校准协议：一阶用含 G 法阵 → 二阶用 G+W/S+W → 三阶用双力融合或大统一！",
+      "text": "狂暴的四律震荡波几乎将兰斯掀飞！千钧一发之际，卡西乌斯顶着核契重盾冲入星门、薇拉以悬浮引力场将兰斯稳稳拉回壁炉大厅，厚重的六角石门随之重新落锁。",
+      "next": "c2a_defeat_2"
+    },
+    {
+      "id": "c2a_defeat_2",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "right",
+      "text": "“别硬拼它的满能护盾！我刚把三阶段切换频率全记下来了：一阶曜弧超频怕含『重渊(G)』的法阵；二阶核契过载怕『G+W 熵寂深渊』或『S+W 禁忌炼成』；三阶四律临界只要砸出双力融合阵或大统一奇点就能直接同步破防！”",
+      "next": "c2a_defeat_3"
+    },
+    {
+      "id": "c2a_defeat_3",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“明白，三段式考题对吧？喘口气——马上回去把这尊黑曜石算盘拆明白！”",
+      "next": "c2a_defeat_end"
+    },
+    {
+      "id": "c2a_defeat_end",
+      "type": "ending",
+      "title": "第二幕 · 战败休整《三阶协议破译》",
+      "summary": "面对三阶段动态切换力场的「四律仲裁者·零号」暂时退回壁炉大厅。艾琳已为你完整破译全部三阶段弱点协议并常驻显示在战斗 HUD 顶部。\n\n[color=#6ef0a0]★ 点击下方「重返校准大厅 · 再战仲裁者零号」即可带着完整协议重开决战！[/color]"
+    }
+  ]
+}

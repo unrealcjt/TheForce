@@ -1,0 +1,154 @@
+{
+  "scene_id": "ch1_observatory_aftermath",
+  "title": "第一幕终章 · 尖塔启幕",
+  "background": "bg_observatory_night",
+  "start_node": "c1fa_sync_1",
+  "nodes": [
+    {
+      "id": "c1fa_sync_1",
+      "type": "narration",
+      "bg": "bg_observatory_night",
+      "location": "第一幕真结局 · 星辉观测台 — 百年钟鸣",
+      "clear_portraits": true,
+      "fx": "four_force_flash",
+      "set_flags": { "ch1_vera_allied": true, "ch1_spire_awakened": true },
+      "add_affinity": { "vera": 2 },
+      "unlock_archives": ["archive_spire_awakening"],
+      "toast": "★ 已解锁第一幕真结局档案：《黑曜石尖塔的百年钟鸣》",
+      "text": "星环护幕在异质双力法阵的冲击下如琉璃般轰然碎裂！就在四色流光冲天而起的同一秒，远处山谷尽头的黑曜石尖塔骤然震颤——一道贯穿夜云的紫蓝极光柱直刺苍穹，一声沉浑悠远、仿佛跨越千年纪元的金属钟鸣震彻了整座王都！",
+      "next": "c1fa_sync_2"
+    },
+    {
+      "id": "c1fa_sync_2",
+      "type": "dialogue",
+      "speaker": "薇拉",
+      "portrait": "vera_shocked",
+      "side": "right",
+      "text": "“……听见了吗？！那不是教会的礼拜钟——那是『大统合尖塔』沉寂了一百零三年的启动共鸣！你撕碎我星环护幕的那一瞬间，四力频率与尖塔核心完成了远距同步！”",
+      "next": "c1fa_sync_3"
+    },
+    {
+      "id": "c1fa_sync_3",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_serious",
+      "side": "left",
+      "text": "“……我掌心的烙印也在跟着那声钟鸣跳动。看来这十枚银币的活儿，是真的没有回头路了。”",
+      "next": "c1fa_sync_4"
+    },
+    {
+      "id": "c1fa_sync_4",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_serious",
+      "side": "right",
+      "text": "“比占星院预测的开启窗口整整提前了半年。教会大圣堂、炼金工坊，还有所有盯着尖塔的野心家，天亮前就会全数涌向黑曜石门扉。”",
+      "next": "c1fa_sync_5"
+    },
+    {
+      "id": "c1fa_sync_5",
+      "type": "dialogue",
+      "speaker": "薇拉",
+      "portrait": "vera_normal",
+      "side": "right",
+      "text": "“那么我们便更没有理由互相试探了。”薇拉收起星盘法杖，向兰斯郑重递出一枚刻满黄铜轨道纹路的暗银印信，“占星院的星图密道直通尖塔第一环。兰斯先生、艾琳小姐、雷恩先生——欢迎加入这场决定世界法则的试炼。”",
+      "next": "c1fa_sync_6"
+    },
+    {
+      "id": "c1fa_sync_6",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_excited",
+      "side": "left",
+      "text": "“四大神律皆为刻度，尖塔之下并无神明……兰斯，咱们终于走到那座黑曜石高塔脚下了！”",
+      "next": "c1fa_sync_end"
+    },
+    {
+      "id": "c1fa_sync_end",
+      "type": "ending",
+      "next_chapter": "ch2",
+      "title": "第一幕 · 真结局完《黑曜石的百年钟鸣》",
+      "summary": "你成功以异质双力法阵瓦解了观测长薇拉的「重渊星环护幕」，意外与远方的黑曜石尖塔产生远距四力共鸣，提前敲响了沉寂百年的大统合钟鸣！\n\n兰斯、艾琳、雷恩、薇拉（以及暗中动摇的卡西乌斯）已全部汇聚于尖塔门前——第二幕《黑曜石试炼》的密闭群像博弈即将拉开帷幕。\n\n[color=#6ef0a0]★ 已解锁第一幕真结局档案：《黑曜石尖塔的百年钟鸣》[/color]"
+    },
+    {
+      "id": "c1fa_win_1",
+      "type": "narration",
+      "bg": "bg_observatory_night",
+      "location": "第一幕终章 · 星辉观测台 — 观测长的认可",
+      "clear_portraits": true,
+      "set_flags": { "ch1_vera_allied": true },
+      "add_affinity": { "vera": 1 },
+      "text": "重力星环缓缓散作点点银尘。薇拉轻盈落回大理石露台，手中黄铜星盘的指针稳稳停在兰斯所在的方向。",
+      "next": "c1fa_win_2"
+    },
+    {
+      "id": "c1fa_win_2",
+      "type": "dialogue",
+      "speaker": "薇拉",
+      "portrait": "vera_normal",
+      "side": "right",
+      "text": "“精彩的剑术与临场应变。能在我的『重渊』引力井之间游走近身、并正面压制占星院的星环攻势，你确实不是普通的边陲佣兵。”",
+      "next": "c1fa_win_3"
+    },
+    {
+      "id": "c1fa_win_3",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“承让了，观测长大人。这下通往黑曜石尖塔的印信，总归肯交给我们了吧？”",
+      "next": "c1fa_win_4"
+    },
+    {
+      "id": "c1fa_win_4",
+      "type": "dialogue",
+      "speaker": "薇拉",
+      "portrait": "vera_serious",
+      "side": "right",
+      "text": "“印信归你。不过兰斯先生——若你能用『曜弧(E)+蚀变(W)』或『核契(S)+蚀变(W)』彻底震碎我的二阶段星环护幕，或许能提前唤醒黑曜石尖塔更深层的共鸣。尖塔之门随时将启，请做好万全准备。”",
+      "next": "c1fa_win_end"
+    },
+    {
+      "id": "c1fa_win_end",
+      "type": "ending",
+      "next_chapter": "ch2",
+      "title": "第一幕 · 常规结局完《星轨通行印》",
+      "summary": "你凭出色身手赢得占星院观测长薇拉的认可，拿到了通往大统合尖塔外环的星图印信，集齐了第一幕全部关键同伴线索。\n\n[color=#f8d478]提示：点击下方「重返占星院观测台 · 再战薇拉」，尝试在她二阶段张开『重渊星环护幕』时用 E+W（裂变弧光）或 S+W（禁忌炼成）震碎护幕，触发隐藏真结局《黑曜石的百年钟鸣》！[/color]"
+    },
+    {
+      "id": "c1fa_defeat_1",
+      "type": "narration",
+      "bg": "bg_observatory_night",
+      "location": "第一幕终章 · 星辉观测台 — 暂歇复盘",
+      "clear_portraits": true,
+      "set_intel": { "ch1_vera_weakness_known": true },
+      "toast": "已解锁薇拉护幕破绽：二阶段用 E+W「裂变弧光」或 S+W「禁忌炼成」可一举瓦解星环护幕！",
+      "text": "狂暴的深紫重力井在兰斯脚下轰然收束！就在冲击即将掀翻露台的刹那，薇拉指尖微抬，一道柔和的悬浮力场稳稳托住兰斯落地，试炼随即中止。",
+      "next": "c1fa_defeat_2"
+    },
+    {
+      "id": "c1fa_defeat_2",
+      "type": "dialogue",
+      "speaker": "薇拉",
+      "portrait": "vera_normal",
+      "side": "right",
+      "text": "“到此为止吧。面对重渊引力场，盲目硬冲只会被重力井消耗体力。记住——闪避重力坠击可以迅速积攒『蚀变(W)』，再配合『曜弧(E)』或『核契(S)』，便能撕开我的星环护幕。”",
+      "next": "c1fa_defeat_3"
+    },
+    {
+      "id": "c1fa_defeat_3",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“多谢观测长留手兼现场教学。喘口气而已——咱们再来一局，这次我非把你那层紫环拆下来看看不可。”",
+      "next": "c1fa_defeat_end"
+    },
+    {
+      "id": "c1fa_defeat_end",
+      "type": "ending",
+      "title": "第一幕终章 · 试炼复盘《重渊之诫》",
+      "summary": "初次面对远程悬浮法系 Boss 薇拉惜败，但薇拉已为你点明『重渊星环护幕』的破解法门：完美闪避重力井叠 W，配合轻斩 E 或弹反 S 展开「E+W 裂变弧光」或「S+W 禁忌炼成」。\n\n[color=#6ef0a0]★ 破幕情报已自动解锁，点击下方「重返占星院观测台 · 再战薇拉」即可立刻复仇！[/color]"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "scene_id": "ch1_observatory_intro",
+  "title": "第一幕终章 · 王都占星院",
+  "background": "bg_observatory_night",
+  "start_node": "c1f_entry",
+  "nodes": [
+    {
+      "id": "c1f_entry",
+      "type": "narration",
+      "bg": "bg_observatory_night",
+      "location": "第一幕终章 · 王都星辉占星院（深夜）",
+      "clear_portraits": true,
+      "set_flags": { "ch1_met_vera": true },
+      "unlock_archives": ["archive_vera_observatory"],
+      "text": "两日急行后，三人沿螺旋石阶登上王都北巅的星辉占星院。巨大的黄铜浑天仪在穹顶下无声慢转，暗紫色的『重渊』刻度微光流淌；透过高耸的尖拱玻璃窗，远方山谷尽头的黑曜石尖塔正朝夜空喷吐着一道令人屏息的紫蓝极光。",
+      "next": "c1f_branch_cassius"
+    },
+    {
+      "id": "c1f_branch_cassius",
+      "type": "branch",
+      "branches": [
+        { "condition": { "flag": "ch0_ending", "equals": "A" }, "next": "c1f_cassius_1" },
+        { "default": true, "next": "c1f_rhein_lead_1" }
+      ]
+    },
+    {
+      "id": "c1f_cassius_1",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_polite",
+      "side": "right",
+      "add_affinity": { "cassius": 1 },
+      "toast": "跨章联动触发：序章真结局 A 生效，卡西乌斯履行王都之约现身占星院！",
+      "text": "“兰斯，艾琳小姐——我就猜你们迟早会循着尖塔的异动来到王都。北门守卫的盘查是我借巡逻队轮值令放行的。”",
+      "next": "c1f_cassius_2"
+    },
+    {
+      "id": "c1f_cassius_2",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_smirk",
+      "side": "left",
+      "text": "“哟，这不是咱们那位脱了圣甲就睡不着觉的小骑士吗？怎么，你也把那块带刻度的冷银内甲拿来请教占星院了？”",
+      "next": "c1f_cassius_3"
+    },
+    {
+      "id": "c1f_cassius_3",
+      "type": "dialogue",
+      "speaker": "卡西乌斯",
+      "portrait": "cassius_shaken",
+      "side": "right",
+      "text": "“……是的。我偷偷把那片碎甲贴近浑天仪底座时，三层黄铜星环竟同时停转了一整秒。看来教会隐瞒的秘密，比我们想象得还要深。”",
+      "next": "c1f_vera_1"
+    },
+    {
+      "id": "c1f_rhein_lead_1",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_normal",
+      "side": "right",
+      "text": "“工坊通行印章还是管用的，至少省了我们在城门口跟教会卫兵浪费口舌。瞧见书案上悬浮着的那几颗金属球了吗？那就是占星院观测长最钟爱的引力潮汐仪。”",
+      "next": "c1f_rhein_lead_2"
+    },
+    {
+      "id": "c1f_rhein_lead_2",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_excited",
+      "side": "left",
+      "text": "“天哪，这些金属球的公转偏心率完全乱了！说明整座王都底下的『重渊』引力场都在被那座黑曜石尖塔牵着走！”",
+      "next": "c1f_vera_1"
+    },
+    {
+      "id": "c1f_vera_1",
+      "type": "narration",
+      "clear_portraits": true,
+      "text": "清脆的高跟轻响落在镶满黄铜轨道线的黑大理石地面上。一名银紫长发、身披金丝星图长袍的贵族女性自星盘阴影中缓步走来，指尖轻轻托着一枚自行旋转的微型黄铜浑天球。",
+      "next": "c1f_vera_2"
+    },
+    {
+      "id": "c1f_vera_2",
+      "type": "dialogue",
+      "speaker": "薇拉",
+      "portrait": "vera_normal",
+      "side": "right",
+      "text": "“晚上好，雷恩先生，还有从灰岩镇远道而来的两位客人。我是王都占星院观测长薇拉——不必拘束，这里的星盘比教会的审讯室安静得多。”",
+      "next": "c1f_vera_3"
+    },
+    {
+      "id": "c1f_vera_3",
+      "type": "dialogue",
+      "speaker": "兰斯",
+      "portrait": "lance_normal",
+      "side": "left",
+      "text": "“观测长大人客气了。直说吧——我右手里莫名其妙融了一块正十二面体黑石，灰岩镇的井水在倒流，铁桥一夜锈成灰。雷恩说只有你能算出那座黑曜石尖塔到底想干什么。”",
+      "next": "c1f_vera_4"
+    },
+    {
+      "id": "c1f_vera_4",
+      "type": "dialogue",
+      "speaker": "薇拉",
+      "portrait": "vera_serious",
+      "side": "right",
+      "fx": "four_force_flash",
+      "text": "“你不用解释，我刚才在台阶下便‘听’见了你掌心的质量畸变。并非天灾，也非神罚——近三个月来，这颗星球的局部引力常数偏移了千分之三。大统合尖塔底层的稳态校准引擎，正在提前发出警报。”",
+      "next": "c1f_vera_5"
+    },
+    {
+      "id": "c1f_vera_5",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "left",
+      "text": "“所以《四柱条例》说百年才开一次的尖塔试炼……其实是那座远古引擎在寻找能同时调和四大基本力的校准者？！”",
+      "next": "c1f_vera_6"
+    },
+    {
+      "id": "c1f_vera_6",
+      "type": "dialogue",
+      "speaker": "薇拉",
+      "portrait": "vera_normal",
+      "side": "right",
+      "text": "“聪慧的推论，艾琳小姐。我手中确实握有通往尖塔外环的星图印信。但有一件事我必须亲眼确认——”",
+      "next": "c1f_vera_7"
+    },
+    {
+      "id": "c1f_vera_7",
+      "type": "dialogue",
+      "speaker": "薇拉",
+      "portrait": "vera_serious",
+      "side": "right",
+      "text": "“尖塔一旦封锁，里面只有失控的古代构造体与各派死斗。兰斯先生，请你步上外侧的星辉观测台，接下我三成力道的『重渊』引力试炼。若连我的星环护幕都无法拆解，盲目进塔只会白白送命。”",
+      "next": "c1f_choice_1"
+    },
+    {
+      "id": "c1f_choice_1",
+      "type": "choice",
+      "prompt": "踏上占星院星辉观测台迎战引力掌控者薇拉之前，你打算如何准备？",
+      "options": [
+        {
+          "text": "与艾琳快速比对浑天仪的引力谐波：找出『重渊星环护幕』的共振破绽（解锁 HUD 破幕提示 / 开局 E20+W20）",
+          "set_intel": { "ch1_vera_weakness_known": true },
+          "set_modifiers": { "player_start_force": { "G": 0, "E": 20, "S": 0, "W": 20 } },
+          "add_affinity": { "vera": 1, "erin": 1 },
+          "toast": "星图破绽已解锁：二阶段用 E+W「裂变弧光」或 S+W「禁忌炼成」可瓦解星环护幕！",
+          "next": "c1f_opt_a"
+        },
+        {
+          "text": "借雷恩的工坊曜弧铜丝线圈给剑格超频：抢占高爆发与近身弹反先机（开局 E30+S25 / 护幕减伤-15%）",
+          "set_modifiers": {
+            "player_start_force": { "G": 0, "E": 30, "S": 25, "W": 0 },
+            "boss_start_armor_multiplier": 0.85
+          },
+          "add_affinity": { "rhein": 1 },
+          "toast": "工坊超频生效：开局法池 E:30 / S:25（55/100），薇拉星环护幕减伤降低 15%！",
+          "next": "c1f_opt_b"
+        }
+      ]
+    },
+    {
+      "id": "c1f_opt_a",
+      "type": "dialogue",
+      "speaker": "艾琳",
+      "portrait": "erin_serious",
+      "side": "left",
+      "text": "“兰斯，我算出来了！纯引力护幕最怕高频电磁干扰和弱核衰变——等她半血左右张开『重渊星环护幕』时，立刻凑出『曜弧(E)+蚀变(W) 裂变弧光』或者『核契(S)+蚀变(W) 禁忌炼成』，就能把她的星环直接震碎！”",
+      "next": "c1f_to_combat"
+    },
+    {
+      "id": "c1f_opt_b",
+      "type": "dialogue",
+      "speaker": "雷恩",
+      "portrait": "rhein_smirk",
+      "side": "left",
+      "fx": "blade_glow",
+      "text": "“接着这枚高导铜丝环！薇拉的战斗方式和卡西乌斯完全相反——她会悬浮游走、用重力井逼你走位。善用『曜弧(E)』加速贴脸，再用『核契(S)』弹反她的潮汐斩！”",
+      "next": "c1f_to_combat"
+    },
+    {
+      "id": "c1f_to_combat",
+      "type": "narration",
+      "fx": "battle_flash",
+      "text": "沉重的铜门向夜空敞开。冷冽的山风掠过圆形大理石星辉露台，巨大的镀金浑天仪拱环在头顶缓缓转动。薇拉足尖轻点离地半尺，深紫星环在她身后展开——无缝切入第一幕终章 3D Boss 战！",
+      "next": "c1f_start_combat"
+    },
+    {
+      "id": "c1f_start_combat",
+      "type": "start_combat",
+      "encounter_id": "ch1_boss_vera",
+      "aftermath_story": "res://data/stories/ch1_observatory_aftermath.json",
+      "banner": "王都占星院观测台 · 星轨引力试炼（观测长 薇拉）",
+      "on_victory_weakness": "c1fa_sync_1",
+      "on_victory_normal": "c1fa_win_1",
+      "on_defeat": "c1fa_defeat_1",
+      "banner_victory_weakness": "第一幕真结局 · 尖塔百年钟鸣",
+      "banner_victory_normal": "第一幕终章 · 观测长的认可",
+      "banner_defeat": "星轨试炼 · 暂歇复盘"
+    }
+  ]
+}

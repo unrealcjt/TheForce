@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/combat/alchemy/magic_circle_3d.gd" id="1_circle"]
+[ext_resource type="Shader" path="res://shaders/magic_circle.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_circle"]
+shader = ExtResource("2_shader")
+shader_parameter/primary_color = Color(0.56, 0.24, 0.92, 1)
+shader_parameter/secondary_color = Color(0.24, 0.92, 0.48, 1)
+shader_parameter/intensity = 2.2
+shader_parameter/fill_progress = 1.0
+shader_parameter/spin_speed = 0.95
+shader_parameter/pulse_speed = 3.4
+shader_parameter/alpha_scale = 0.95
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_disc"]
+size = Vector2(1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pillar"]
+top_radius = 0.72
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 24
+rings = 1
+
+[node name="MagicCircle3D" type="Node3D"]
+script = ExtResource("1_circle")
+
+[node name="GroundDisc" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+material_override = SubResource("ShaderMaterial_circle")
+mesh = SubResource("PlaneMesh_disc")
+
+[node name="EnergyPillar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+mesh = SubResource("CylinderMesh_pillar")
+
+[node name="SpellLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+light_color = Color(0.56, 0.24, 0.92, 1)
+light_energy = 8.5
+omni_range = 14.0
+
+[node name="VortexParticles" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 64
+lifetime = 1.35
+
+[node name="ManifestationRoot" type="Node3D" parent="."]

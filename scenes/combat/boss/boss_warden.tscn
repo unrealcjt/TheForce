@@ -1,0 +1,77 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scenes/combat/boss/boss_warden_ai.gd" id="1_boss"]
+[ext_resource type="Shader" path="res://shaders/vfx_particle_glow.gdshader" id="2_pglow"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_boss"]
+radius = 0.56
+height = 2.12
+
+[sub_resource type="PrismMesh" id="PrismMesh_boss_marker"]
+size = Vector3(0.36, 0.44, 0.36)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_boss_marker"]
+shading_mode = 0
+albedo_color = Color(1.0, 0.86, 0.36, 1)
+emission_enabled = true
+emission = Color(1.0, 0.82, 0.25, 1)
+emission_energy_multiplier = 1.85
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_telegraph"]
+size = Vector2(1, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_shatter"]
+emission_shape = 1
+emission_sphere_radius = 0.45
+direction = Vector3(0, 1, 0)
+spread = 75.0
+initial_velocity_min = 4.5
+initial_velocity_max = 9.5
+gravity = Vector3(0, -14, 0)
+scale_min = 0.14
+scale_max = 0.34
+color = Color(1, 0.55, 0.38, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shard"]
+shader = ExtResource("2_pglow")
+shader_parameter/shape_mode = 3
+shader_parameter/tint_color = Color(1.0, 0.44, 0.22, 0.95)
+shader_parameter/core_color = Color(1.0, 0.96, 0.85, 1.0)
+shader_parameter/hdr_boost = 1.75
+shader_parameter/billboard_camera = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_shard"]
+material = SubResource("ShaderMaterial_shard")
+size = Vector2(0.30, 0.38)
+
+[node name="BossWarden" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_boss")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, 0)
+shape = SubResource("CapsuleShape3D_boss")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="TelegraphRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(9, 0, 0, 0, 1, 0, 0, 0, 9, 0, 0.05, 0)
+visible = false
+mesh = SubResource("PlaneMesh_telegraph")
+
+[node name="ArmorShatterParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+emitting = false
+amount = 56
+lifetime = 1.15
+one_shot = true
+explosiveness = 0.95
+process_material = SubResource("ParticleProcessMaterial_shatter")
+draw_pass_1 = SubResource("QuadMesh_shard")
+
+[node name="LockMarker" type="MeshInstance3D" parent="."]
+visible = false
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 2.65, 0)
+mesh = SubResource("PrismMesh_boss_marker")
+material_override = SubResource("StandardMaterial3D_boss_marker")

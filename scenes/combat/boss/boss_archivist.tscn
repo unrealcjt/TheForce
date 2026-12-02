@@ -1,0 +1,77 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scenes/combat/boss/boss_archivist_ai.gd" id="1_arch"]
+[ext_resource type="Shader" path="res://shaders/vfx_particle_glow.gdshader" id="2_pglow"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_arch"]
+radius = 0.62
+height = 2.45
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_arch_tele"]
+size = Vector2(1, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_arch_marker"]
+size = Vector3(0.42, 0.50, 0.42)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_arch_marker"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.88, 0.58, 1)
+emission_enabled = true
+emission = Color(0.92, 0.84, 0.52, 1)
+emission_energy_multiplier = 1.90
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_arch"]
+emission_shape = 1
+emission_sphere_radius = 0.95
+direction = Vector3(0, 1, 0)
+spread = 150.0
+initial_velocity_min = 5.5
+initial_velocity_max = 12.0
+gravity = Vector3(0, -3, 0)
+scale_min = 0.16
+scale_max = 0.40
+color = Color(0.92, 0.96, 1.0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_arch_mesh"]
+shader = ExtResource("2_pglow")
+shader_parameter/shape_mode = 3
+shader_parameter/tint_color = Color(0.88, 0.92, 1.0, 0.95)
+shader_parameter/core_color = Color(1.0, 0.96, 0.78, 1.0)
+shader_parameter/hdr_boost = 2.05
+shader_parameter/billboard_camera = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_arch_mesh"]
+material = SubResource("ShaderMaterial_arch_mesh")
+size = Vector2(0.34, 0.42)
+
+[node name="BossArchivist" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_arch")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("CapsuleShape3D_arch")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="TelegraphRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(11.0, 0, 0, 0, 1, 0, 0, 0, 11.0, 0, 0.05, 0)
+visible = false
+mesh = SubResource("PlaneMesh_arch_tele")
+
+[node name="LockMarker" type="MeshInstance3D" parent="."]
+visible = false
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 3.15, 0)
+mesh = SubResource("PrismMesh_arch_marker")
+material_override = SubResource("StandardMaterial3D_arch_marker")
+
+[node name="UnificationBurstParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+emitting = false
+amount = 84
+lifetime = 1.4
+one_shot = true
+explosiveness = 0.95
+process_material = SubResource("ParticleProcessMaterial_arch")
+draw_pass_1 = SubResource("QuadMesh_arch_mesh")

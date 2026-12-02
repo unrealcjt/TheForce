@@ -1,0 +1,397 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/vn/vn_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scenes/vn/vn_backdrop.gd" id="2_bg"]
+[ext_resource type="Script" path="res://scenes/vn/vn_portrait_card.gd" id="3_port"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogue"]
+content_margin_left = 28.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 18.0
+bg_color = Color(0.055, 0.06, 0.095, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.40, 0.56, 0.78)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.06, 0.065, 0.11, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62, 0.50, 0.85, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.11, 0.16, 0.14, 0.95)
+border_width_left = 3
+border_color = Color(0.28, 0.92, 0.56, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="VNScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ctrl")
+
+[node name="Backdrop" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_bg")
+
+[node name="PortraitLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftPortrait" type="Control" parent="PortraitLayer"]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -630.0
+offset_right = 476.0
+offset_bottom = -44.0
+grow_vertical = 0
+pivot_offset = Vector2(220, 586)
+mouse_filter = 2
+script = ExtResource("3_port")
+
+[node name="RightPortrait" type="Control" parent="PortraitLayer"]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -476.0
+offset_top = -630.0
+offset_right = -36.0
+offset_bottom = -44.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(220, 586)
+mouse_filter = 2
+script = ExtResource("3_port")
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = 56.0
+grow_horizontal = 2
+theme_override_constants/separation = 16
+
+[node name="SceneTitleLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.88, 0.80, 1)
+theme_override_font_sizes/font_size = 18
+text = "序章 · 灰岩镇的异常委托"
+vertical_alignment = 1
+
+[node name="IntelBadgeLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.86, 0.80, 1)
+theme_override_font_sizes/font_size = 14
+text = "当前联动状态：暂无战前修正"
+vertical_alignment = 1
+
+[node name="CodexButton" type="Button" parent="TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "法典与档案"
+
+[node name="TitleButton" type="Button" parent="TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "主菜单"
+
+[node name="SkipToCombatButton" type="Button" parent="TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "跳过剧情直达 3D 战斗 [测试]"
+
+[node name="ToastPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 72.0
+offset_right = 320.0
+offset_bottom = 122.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_toast")
+
+[node name="ToastLabel" type="Label" parent="ToastPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 1, 0.90, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialoguePanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -224.0
+offset_right = -64.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue")
+
+[node name="VBox" type="VBoxContainer" parent="DialoguePanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="SpeakerLabel" type="Label" parent="DialoguePanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "兰斯"
+
+[node name="BodyLabel" type="RichTextLabel" parent="DialoguePanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.94, 0.93, 0.90, 1)
+theme_override_font_sizes/font_size = 19
+bbcode_enabled = true
+scroll_active = false
+
+[node name="FooterRow" type="HBoxContainer" parent="DialoguePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BacklogButton" type="Button" parent="DialoguePanel/VBox/FooterRow"]
+custom_minimum_size = Vector2(90, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "回看 [L]"
+
+[node name="AutoButton" type="Button" parent="DialoguePanel/VBox/FooterRow"]
+custom_minimum_size = Vector2(90, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "自动 [A]"
+
+[node name="SkipButton" type="Button" parent="DialoguePanel/VBox/FooterRow"]
+custom_minimum_size = Vector2(98, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "快进 [Ctrl]"
+
+[node name="ModeStatusLabel" type="Label" parent="DialoguePanel/VBox/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.56, 0.94, 0.74, 0.95)
+theme_override_font_sizes/font_size = 13
+text = ""
+vertical_alignment = 1
+
+[node name="AdvanceHint" type="Label" parent="DialoguePanel/VBox/FooterRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.62, 0.66, 0.78, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "点击屏幕 / 空格 继续 ▼"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ChoiceOverlay" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ChoicePanel" type="PanelContainer" parent="ChoiceOverlay"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="ChoiceVBox" type="VBoxContainer" parent="ChoiceOverlay/ChoicePanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ChoicePrompt" type="Label" parent="ChoiceOverlay/ChoicePanel/ChoiceVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="ChoiceList" type="VBoxContainer" parent="ChoiceOverlay/ChoicePanel/ChoiceVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EndingOverlay" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndingPanel" type="PanelContainer" parent="EndingOverlay"]
+custom_minimum_size = Vector2(780, 380)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="EndingVBox" type="VBoxContainer" parent="EndingOverlay/EndingPanel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="EndingTitle" type="Label" parent="EndingOverlay/EndingPanel/EndingVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.58, 1)
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="EndingSummary" type="RichTextLabel" parent="EndingOverlay/EndingPanel/EndingVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.92, 0.92, 0.95, 1)
+theme_override_font_sizes/font_size = 18
+bbcode_enabled = true
+
+[node name="ActionRow" type="HBoxContainer" parent="EndingOverlay/EndingPanel/EndingVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="NextChapterButton" type="Button" parent="EndingOverlay/EndingPanel/EndingVBox/ActionRow"]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "推进至第一幕《失准的罗盘》"
+
+[node name="RematchButton" type="Button" parent="EndingOverlay/EndingPanel/EndingVBox/ActionRow"]
+custom_minimum_size = Vector2(210, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "重战本场战斗"
+
+[node name="RestartButton" type="Button" parent="EndingOverlay/EndingPanel/EndingVBox/ActionRow"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "返回主菜单"
+
+[node name="BacklogOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.02, 0.04, 0.80)
+
+[node name="Center" type="CenterContainer" parent="BacklogOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BacklogPanel" type="PanelContainer" parent="BacklogOverlay/Center"]
+custom_minimum_size = Vector2(880, 540)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="VBox" type="VBoxContainer" parent="BacklogOverlay/Center/BacklogPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="BacklogOverlay/Center/BacklogPanel/VBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="BacklogOverlay/Center/BacklogPanel/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.88, 0.68, 1)
+theme_override_font_sizes/font_size = 22
+text = "历史对话回看（Backlog）"
+
+[node name="CountLabel" type="Label" parent="BacklogOverlay/Center/BacklogPanel/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.76, 0.90, 0.92)
+theme_override_font_sizes/font_size = 14
+text = "共 0 条记录  "
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="BacklogOverlay/Center/BacklogPanel/VBox/HeaderRow"]
+custom_minimum_size = Vector2(110, 34)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 14
+text = "关闭 [Esc]"
+
+[node name="Scroll" type="ScrollContainer" parent="BacklogOverlay/Center/BacklogPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="LogText" type="RichTextLabel" parent="BacklogOverlay/Center/BacklogPanel/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.90, 0.91, 0.95, 1)
+theme_override_font_sizes/font_size = 17
+bbcode_enabled = true
+fit_content = true
+selection_enabled = true
