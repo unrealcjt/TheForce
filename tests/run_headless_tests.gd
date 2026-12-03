@@ -233,8 +233,12 @@ func _test_3d_glb_models() -> void:
 	var lance: Node3D = loader_script.call("instantiate_glb", "res://assets/models/lance.glb")
 	_assert(lance != null, "Instantiated lance.glb")
 	if lance != null:
-		for n in ["TorsoPivot", "RightArmPivot", "LeftArmPivot", "WeaponPivot", "CapePivot", "LeftLegPivot", "RightLegPivot"]:
+		for n in ["TorsoPivot", "RightArmPivot", "LeftArmPivot", "WeaponPivot", "CapePivot", "LeftLegPivot", "RightLegPivot", "BladeBase", "BladeTip"]:
 			_assert(lance.find_child(n, true, false) != null, "lance.glb has node: " + n)
+		var l_skel := HumanoidMotionController._find_node_by_class(lance, "Skeleton3D") as Skeleton3D
+		var l_ap := HumanoidMotionController._find_node_by_class(lance, "AnimationPlayer") as AnimationPlayer
+		_assert(l_skel != null and l_skel.get_bone_count() >= 26, "lance.glb has 26+ bone Skeleton3D (%d)" % (l_skel.get_bone_count() if l_skel != null else 0))
+		_assert(l_ap != null and l_ap.get_animation_list().size() >= 16, "lance.glb has 16+ baked combat animations (%d)" % (l_ap.get_animation_list().size() if l_ap != null else 0))
 		var mats: Array = loader_script.call("apply_cel_shading", lance, Color.CYAN, 0.5)
 		_assert(mats.size() > 10, "Applied cel-shading to lance.glb (%d meshes)" % mats.size())
 		lance.free()
@@ -244,6 +248,10 @@ func _test_3d_glb_models() -> void:
 	if cassius != null:
 		for n in ["ArmorShell", "AlloyCore", "TorsoPivot", "RightArmPivot", "LeftArmPivot", "CapePivot"]:
 			_assert(cassius.find_child(n, true, false) != null, "cassius.glb has node: " + n)
+		var c_skel := HumanoidMotionController._find_node_by_class(cassius, "Skeleton3D") as Skeleton3D
+		var c_ap := HumanoidMotionController._find_node_by_class(cassius, "AnimationPlayer") as AnimationPlayer
+		_assert(c_skel != null and c_skel.get_bone_count() >= 26, "cassius.glb has 26+ bone Skeleton3D")
+		_assert(c_ap != null and c_ap.has_animation("heavy_slam") and c_ap.has_animation("shield_bash"), "cassius.glb has paladin combat clips")
 		cassius.free()
 
 	var scout: Node3D = loader_script.call("instantiate_glb", "res://assets/models/patrol_scout.glb")
@@ -311,18 +319,53 @@ func _test_3d_glb_models() -> void:
 
 
 func _test_vfx_shaders() -> void:
-	print("-- Testing Next-Gen 3D VFX Shaders --")
+	print("-- Testing Next-Gen 3D PBR & VFX Shaders + 1024px PBR Textures --")
 	for sh_path in [
 		"res://shaders/cel_toon_3d.gdshader",
+		"res://shaders/dark_fantasy_sky.gdshader",
+		"res://shaders/pbr_arena_surface.gdshader",
+		"res://shaders/pbr_hero_character.gdshader",
 		"res://shaders/magic_circle.gdshader",
 		"res://shaders/slash_arc.gdshader",
 		"res://shaders/enemy_telegraph.gdshader",
 		"res://shaders/vfx_particle_glow.gdshader",
 		"res://shaders/energy_vortex_pillar.gdshader",
+		"res://shaders/vfx_distortion_wave.gdshader",
+		"res://shaders/vfx_lightning_arc.gdshader",
 		"res://shaders/combat_text_metallic.gdshader",
+		"res://shaders/ultimate_screen_fx.gdshader",
 	]:
 		var sh: Shader = load(sh_path)
-		_assert(sh != null, "Loaded VFX shader: " + sh_path)
+		_assert(sh != null, "Loaded shader: " + sh_path)
+
+	var vfx_tex_ok := 0
+	for vt in ["vfx_fbm_cloud", "vfx_voronoi_energy", "vfx_slash_brush", "vfx_lightning_sheet"]:
+		var abs_vp := ProjectSettings.globalize_path("res://assets/textures/vfx/%s.png" % vt)
+		var vimg := Image.load_from_file(abs_vp)
+		if vimg != null and vimg.get_width() == 512 and vimg.get_height() == 512:
+			vfx_tex_ok += 1
+	_assert(vfx_tex_ok == 4, "All 4 multi-channel 512x512 VFX textures valid (%d/4)" % vfx_tex_ok)
+	_assert(VfxMeshFactory.get_curved_slash_mesh().get_surface_count() > 0, "VfxMeshFactory curved_slash mesh built")
+	_assert(VfxMeshFactory.get_lightning_ribbon_mesh().get_surface_count() > 0, "VfxMeshFactory lightning_ribbon mesh built")
+	_assert(VfxMeshFactory.get_accretion_funnel_mesh().get_surface_count() > 0, "VfxMeshFactory accretion_funnel mesh built")
+	_assert(VfxMeshFactory.get_filigree_ring_mesh(1.8).get_surface_count() > 0, "VfxMeshFactory filigree_ring mesh built")
+	_assert(VfxMeshFactory.get_quasar_jet_mesh().get_surface_count() > 0, "VfxMeshFactory quasar_jet mesh built")
+	_assert(VfxMeshFactory.get_tectonic_slab_mesh().get_surface_count() > 0, "VfxMeshFactory tectonic_slab mesh built")
+	_assert(VfxMeshFactory.get_orbital_spear_mesh().get_surface_count() > 0, "VfxMeshFactory orbital_spear mesh built")
+	_assert(VfxMeshFactory.get_suction_stream_mesh().get_surface_count() > 0, "VfxMeshFactory suction_stream mesh built")
+
+	var pbr_families := [
+		"stone_slate", "cobble_wet", "mud_rock", "dark_marble",
+		"obsidian_etched", "rusted_iron", "weathered_wood", "forged_metal", "cloth_weave",
+	]
+	var tex_ok := 0
+	for fam in pbr_families:
+		for suf in ["_albedo", "_normal", "_orm"]:
+			var abs_p := ProjectSettings.globalize_path("res://assets/textures/pbr/%s%s.png" % [fam, suf])
+			var img := Image.load_from_file(abs_p)
+			if img != null and img.get_width() == 1024 and img.get_height() == 1024:
+				tex_ok += 1
+	_assert(tex_ok == 27, "All 27 seamless 1024x1024 PBR texture maps valid (%d/27)" % tex_ok)
 
 
 func _test_audio_manager() -> void:
@@ -333,7 +376,7 @@ func _test_audio_manager() -> void:
 		var am: Node = audio_script.new()
 		am.call("_synthesize_all_sounds")
 		var bank: Dictionary = am.get("_sfx_bank")
-		for key in ["amb_rain", "amb_drone", "channel_hum", "slash_combo_finisher", "jump_whoosh", "plunge_slam", "companion_resonance", "perfect_parry", "spell_gravity", "spell_electric", "spell_strong_burst", "spell_weak", "spell_unification", "armor_shatter"]:
+		for key in ["amb_rain", "amb_drone", "channel_hum", "slash_combo_finisher", "jump_whoosh", "plunge_slam", "companion_resonance", "perfect_parry", "spell_gravity", "spell_electric", "spell_strong_burst", "spell_weak", "spell_unification", "armor_shatter", "ult_vacuum_suction", "ult_impact_boom", "ult_implosion_collapse"]:
 			var wav: Variant = bank.get(key, null)
 			_assert(wav is AudioStreamWAV and (wav as AudioStreamWAV).data.size() > 100, "Synthesized WAV: " + key)
 		for bgm_id in ["bgm_title", "bgm_vn_daily", "bgm_vn_mystery", "bgm_boss_warden", "bgm_boss_vera", "bgm_boss_calibrator", "bgm_boss_archivist"]:
@@ -375,6 +418,11 @@ func _test_scenes() -> void:
 				if sp == "res://scenes/combat/alchemy/force_hud.tscn":
 					_assert(inst.find_child("FloatingTextLayer", true, false) != null, "ForceHUD has FloatingTextLayer")
 					_assert(inst.find_child("BgmSlider", true, false) != null and inst.find_child("SfxSlider", true, false) != null, "ForceHUD has 3-track audio sliders")
+					_assert(inst.find_child("QualityButton", true, false) != null, "ForceHUD has Graphics QualityButton")
+				elif sp == "res://scenes/combat/combat_arena.tscn":
+					_assert(inst.find_child("ArenaLightingDirector", true, false) != null, "CombatArena has ArenaLightingDirector")
+					_assert(inst.find_child("ArenaReflectionProbe", true, false) != null, "CombatArena has ArenaReflectionProbe")
+					_assert(inst.find_child("UltimateDirector", true, false) != null, "CombatArena has UltimateDirector")
 				elif sp == "res://scenes/vn/vn_scene.tscn":
 					_assert(inst.find_child("BacklogOverlay", true, false) != null, "VNScene has BacklogOverlay")
 					_assert(inst.find_child("AutoButton", true, false) != null and inst.find_child("SkipButton", true, false) != null, "VNScene has Auto/Skip controls")

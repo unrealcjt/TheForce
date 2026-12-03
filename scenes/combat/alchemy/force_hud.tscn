@@ -270,7 +270,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PausePanel" type="PanelContainer" parent="Root/PauseOverlay"]
-custom_minimum_size = Vector2(440, 420)
+custom_minimum_size = Vector2(440, 468)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
 
@@ -352,6 +352,21 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 max_value = 100.0
 value = 88.0
+
+[node name="QualityRow" type="HBoxContainer" parent="Root/PauseOverlay/PausePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="QualityLabel" type="Label" parent="Root/PauseOverlay/PausePanel/VBox/QualityRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "画面品质"
+
+[node name="QualityButton" type="Button" parent="Root/PauseOverlay/PausePanel/VBox/QualityRow"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "高画质 (SSAO/SSIL/SSR/体积雾)"
 
 [node name="RestartButton" type="Button" parent="Root/PauseOverlay/PausePanel/VBox"]
 custom_minimum_size = Vector2(0, 38)

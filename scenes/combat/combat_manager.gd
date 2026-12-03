@@ -14,10 +14,7 @@ const DEFAULT_ARENA_GLB := "res://assets/models/mine_arena.glb"
 
 @onready var arena_root: Node3D = $ArenaVisualRoot
 @onready var enemies_root: Node3D = $EnemiesRoot
-@onready var lantern_light: OmniLight3D = $LanternLight
-@onready var spire_light: OmniLight3D = $SpireApexLight
-@onready var rain_particles: GPUParticles3D = $RainParticles
-@onready var pebble_particles: GPUParticles3D = $AnomalyFloatingPebbles
+@onready var lighting_director: Node3D = $ArenaLightingDirector
 @onready var player: CharacterBody3D = $Player
 @onready var hud: CanvasLayer = $ForceHUD
 
@@ -28,9 +25,12 @@ var _combat_ended: bool = false
 var _hitstop_timer: float = 0.0
 var _env_time: float = 0.0
 var _apex_orbit_rings: Array[Node3D] = []
+var _observatory_armillary: Node3D = null
+var _spire_ceiling_halos: Array[Node3D] = []
 
 
 func _ready() -> void:
+	ModelLoader.prewarm_pbr_textures()
 	EventBus.combat_hitstop_requested.connect(_on_hitstop_requested)
 	EventBus.boss_armor_shattered.connect(_on_boss_armor_shattered)
 	if get_parent() == get_tree().root:
@@ -65,59 +65,34 @@ func _mount_arena_model(glb_path: String, mood: String) -> void:
 	for child in arena_root.get_children():
 		child.queue_free()
 	_apex_orbit_rings.clear()
+	_observatory_armillary = null
+	_spire_ceiling_halos.clear()
+
 	var arena_inst: Node3D = ModelLoader.instantiate_glb(glb_path)
 	if arena_inst == null:
 		return
 	arena_root.add_child(arena_inst)
+
+	var accent_rim := Color(0.46, 0.54, 0.82, 1.0)
+	if lighting_director != null and lighting_director.has_method("get_mood_accent_rim"):
+		accent_rim = lighting_director.call("get_mood_accent_rim", mood) as Color
+	ModelLoader.apply_pbr_arena_shading(arena_inst, mood, accent_rim)
+
+	if lighting_director != null and lighting_director.has_method("apply_mood"):
+		lighting_director.call("apply_mood", mood)
+
 	if mood == "apex_core":
-		ModelLoader.apply_cel_shading(arena_inst, Color(0.68, 0.86, 1.0, 1.0), 0.42, Color(0.04, 0.05, 0.12, 1.0))
-		if rain_particles != null:
-			rain_particles.emitting = false
-		if pebble_particles != null:
-			pebble_particles.position = Vector3(0.0, 4.0, -10.0)
-		if lantern_light != null:
-			lantern_light.light_color = Color(0.66, 0.88, 1.0, 1.0)
-			lantern_light.position = Vector3(0.0, 9.0, -14.0)
 		for ring_name in ["OrbitRingG", "OrbitRingE", "OrbitRingS", "OrbitRingW"]:
 			var rnode := arena_inst.find_child(ring_name, true, false) as Node3D
 			if rnode != null:
 				_apex_orbit_rings.append(rnode)
-	elif mood == "spire_sanctum":
-		ModelLoader.apply_cel_shading(arena_inst, Color(0.28, 0.84, 1.0, 1.0), 0.38, Color(0.05, 0.06, 0.14, 1.0))
-		if rain_particles != null:
-			rain_particles.emitting = false
-		if pebble_particles != null:
-			pebble_particles.position = Vector3(0.0, 2.5, -8.0)
-		if lantern_light != null:
-			lantern_light.light_color = Color(0.32, 0.86, 1.0, 1.0)
-			lantern_light.position = Vector3(0.0, 7.0, -11.0)
 	elif mood == "observatory_starlight":
-		ModelLoader.apply_cel_shading(arena_inst, Color(0.62, 0.42, 1.0, 1.0), 0.35, Color(0.06, 0.055, 0.14, 1.0))
-		if rain_particles != null:
-			rain_particles.emitting = false
-		if pebble_particles != null:
-			pebble_particles.position = Vector3(0.0, 2.2, -10.5)
-		if lantern_light != null:
-			lantern_light.light_color = Color(0.70, 0.56, 1.0, 1.0)
-			lantern_light.position = Vector3(0.0, 6.2, -8.0)
-	elif mood == "bridge_mist":
-		ModelLoader.apply_cel_shading(arena_inst, Color(0.32, 0.72, 0.62, 1.0), 0.30, Color(0.06, 0.075, 0.11, 1.0))
-		if rain_particles != null:
-			rain_particles.emitting = false
-		if pebble_particles != null:
-			pebble_particles.position = Vector3(0.0, 1.6, -6.5)
-		if lantern_light != null:
-			lantern_light.light_color = Color(1.0, 0.72, 0.34, 1.0)
-			lantern_light.position = Vector3(-5.0, 4.8, -13.5)
-	else:
-		ModelLoader.apply_cel_shading(arena_inst, Color(0.42, 0.40, 0.68, 1.0), 0.28, Color(0.05, 0.055, 0.09, 1.0))
-		if rain_particles != null:
-			rain_particles.emitting = true
-		if pebble_particles != null:
-			pebble_particles.position = Vector3(-11.4, 1.4, -10.0)
-		if lantern_light != null:
-			lantern_light.light_color = Color(1.0, 0.68, 0.30, 1.0)
-			lantern_light.position = Vector3(-9.2, 2.7, -8.8)
+		_observatory_armillary = arena_inst.find_child("GrandArmillaryA", true, false) as Node3D
+	elif mood == "spire_sanctum":
+		for hname in ["CeilingHalo_0", "CeilingHalo_1", "CeilingHalo_2"]:
+			var hnode := arena_inst.find_child(hname, true, false) as Node3D
+			if hnode != null:
+				_spire_ceiling_halos.append(hnode)
 
 
 func start_encounter(encounter_id: String) -> void:
@@ -356,10 +331,14 @@ func _process(delta: float) -> void:
 			var dir := 1.0 if r_idx % 2 == 0 else -1.0
 			rnode.rotation.y += delta * (0.22 + float(r_idx) * 0.08) * dir
 			rnode.rotation.x += delta * 0.06 * dir
-	if lantern_light != null:
-		lantern_light.light_energy = 4.2 + sin(_env_time * 6.3) * 0.45 + cos(_env_time * 11.2) * 0.22
-	if spire_light != null:
-		spire_light.light_energy = 14.0 + sin(_env_time * 1.9) * 4.0
+	if _observatory_armillary != null and is_instance_valid(_observatory_armillary):
+		_observatory_armillary.rotation.y += delta * 0.14
+		_observatory_armillary.rotation.z = sin(_env_time * 0.35) * 0.08
+	for h_idx in range(_spire_ceiling_halos.size()):
+		var hnode := _spire_ceiling_halos[h_idx]
+		if hnode != null and is_instance_valid(hnode):
+			var hdir := 1.0 if h_idx % 2 == 0 else -1.0
+			hnode.rotation.y += delta * (0.16 + float(h_idx) * 0.09) * hdir
 
 	if _hitstop_timer > 0.0:
 		_hitstop_timer -= delta / maxf(Engine.time_scale, 0.05)

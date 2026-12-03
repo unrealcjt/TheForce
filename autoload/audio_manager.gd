@@ -589,6 +589,9 @@ func _synthesize_all_sounds() -> void:
 	_sfx_bank["spell_weak"] = _make_decay_shimmer(0.88)
 	_sfx_bank["spell_unification"] = _make_chord_chime(1.55, PackedFloat32Array([146.83, 220.0, 293.66, 440.0, 587.33, 880.0]), 0.85)
 	_sfx_bank["armor_shatter"] = _make_armor_shatter(1.10)
+	_sfx_bank["ult_vacuum_suction"] = _make_ult_vacuum_suction(0.38)
+	_sfx_bank["ult_impact_boom"] = _make_ult_impact_boom(1.28)
+	_sfx_bank["ult_implosion_collapse"] = _make_ult_implosion(1.12)
 
 
 func _pack_wav(samples: PackedFloat32Array, loop: bool = false) -> AudioStreamWAV:
@@ -829,4 +832,83 @@ func _make_armor_shatter(dur: float) -> AudioStreamWAV:
 				glass += sin(TAU * freqs[idx] * t) * exp(-delay_u * 8.5) * 0.24
 		var crunch := rng.randf_range(-1.0, 1.0) * exp(-u * 6.0) * 0.55
 		out[i] = tanh((boom + glass + crunch) * 1.45) * 0.95
+	return _pack_wav(out, false)
+
+
+func _make_ult_vacuum_suction(dur: float) -> AudioStreamWAV:
+	## 反向包络空气抽吸 + 高压收束啸叫（大招第一幕聚势核心听觉反差）。
+	var count := int(MIX_RATE * dur)
+	var out := PackedFloat32Array()
+	out.resize(count)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9101
+	var phase := 0.0
+	var lp := 0.0
+	for i in range(count):
+		var u := float(i) / float(count)
+		# Reverse crescendo ending with crisp cutoff right before impact drop
+		var env := pow(u, 2.2) * (1.0 - smoothstep(0.92, 1.0, u))
+		var freq := lerpf(55.0, 520.0, pow(u, 1.8))
+		phase += TAU * freq / float(MIX_RATE)
+		var white := rng.randf_range(-1.0, 1.0)
+		lp = lp * (0.94 - u * 0.45) + white * (0.06 + u * 0.45)
+		var whine := sin(phase) * 0.48 + sin(phase * 1.5) * 0.28
+		out[i] = tanh((lp * 1.35 + whine * 0.85) * env * 1.65) * 0.88
+	return _pack_wav(out, false)
+
+
+func _make_ult_impact_boom(dur: float) -> AudioStreamWAV:
+	## 影院级 30Hz 次声波爆发 + 青铜古钟共鸣泛音 + 撕裂爆轰（大招第二幕临爆冲击）。
+	var count := int(MIX_RATE * dur)
+	var out := PackedFloat32Array()
+	out.resize(count)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9202
+	var phase := 0.0
+	var lp := 0.0
+	for i in range(count):
+		var t := float(i) / float(MIX_RATE)
+		var u := float(i) / float(count)
+		var freq := lerpf(185.0, 29.0, pow(u, 0.38))
+		phase += TAU * freq / float(MIX_RATE)
+		var sub_env := minf(1.0, u * 65.0) * exp(-u * 2.4)
+		var sub := sin(phase) * 0.95 + sin(phase * 0.5) * 0.45
+		var gong := (sin(TAU * 146.83 * t) * 0.40 + sin(TAU * 293.66 * t) * 0.25 + sin(TAU * 439.2 * t) * 0.16) * exp(-u * 3.6)
+		var white := rng.randf_range(-1.0, 1.0)
+		lp = lp * 0.80 + white * 0.20
+		var blast := lp * exp(-u * 5.2) * 1.15
+		out[i] = tanh((sub * sub_env * 1.35 + gong + blast) * 1.45) * 0.96
+	return _pack_wav(out, false)
+
+
+func _make_ult_implosion(dur: float) -> AudioStreamWAV:
+	## 引力真空骤缩 + 刹那寂静 + 超新星炸裂（大招第三幕终局收尾二段爆破）。
+	var count := int(MIX_RATE * dur)
+	var out := PackedFloat32Array()
+	out.resize(count)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9303
+	var phase := 0.0
+	var lp := 0.0
+	for i in range(count):
+		var t := float(i) / float(MIX_RATE)
+		var u := float(i) / float(count)
+		var s := 0.0
+		if u < 0.34:
+			var p := u / 0.34
+			var f := lerpf(320.0, 52.0, pow(p, 1.5))
+			phase += TAU * f / float(MIX_RATE)
+			s = sin(phase) * pow(p, 1.4) * 0.72
+		elif u < 0.40:
+			# 0.06s vacuum silence before supernova burst!
+			s = 0.0
+		else:
+			var p := (u - 0.40) / 0.60
+			var f := lerpf(160.0, 32.0, pow(p, 0.42))
+			phase += TAU * f / float(MIX_RATE)
+			var white := rng.randf_range(-1.0, 1.0)
+			lp = lp * 0.76 + white * 0.24
+			var crack := sin(TAU * 1120.0 * t) * exp(-p * 14.0) * 0.35
+			s = (sin(phase) * 0.95 + lp * 1.10 + crack) * exp(-p * 3.1)
+		out[i] = tanh(s * 1.55) * 0.95
 	return _pack_wav(out, false)

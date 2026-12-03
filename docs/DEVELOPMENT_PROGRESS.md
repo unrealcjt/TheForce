@@ -1,9 +1,9 @@
 # 《TheForce》开发进度与后续推进计划
 
-> **最后更新时间**：2026-12-02  
+> **最后更新时间**：2026-12-03  
 > **目标引擎**：Godot 4.7.2-stable（安装于 `D:\Software\Godot_v4.7.2-stable_win64`，`_sc_` 便携模式）  
 > **3D 建模管线**：Blender 5.1.2（`D:\Software\blender-5.1.2-windows-x64`）  
-> **当前整体阶段**：已完成 **Phase 1 ~ Phase 5**（序章 + 第一幕 + 第二幕 + **第三幕终章《大统一之声》主线完结里程碑**），即将进入 **Phase 6：手感调优、视听精修与成品打包**
+> **当前整体阶段**：已完成 **Phase 1 ~ Phase 5** 与 **Phase 6 全量精修（含 2026 次世代 PBR 3D 资产与 Forward+ 电影光影全面重制）**，仅余 Windows 独立 `.exe` 发行版导出
 
 ---
 
@@ -16,7 +16,7 @@
 | **2D AVG 叙事系统** | ✅ 已完成 | 自研数据驱动 JSON 剧本引擎（打字机、立绘高亮/缓动、条件分岔 `branch`、条件选项、演出闪光/震动、自动存档、跨章结局继承、终局统计与 NG+ 入口），已实装 **10 份完整剧本 JSON**（序章至第三幕全主线与三大哲学终局闭环） |
 | **3D 魔武战斗系统** | ✅ 已完成 | 越肩自由镜头 + `Tab`/`C` 多目标锁定切换、多目标横扫注能、专注引导 (`Q`)、11 种 3D 实景魔法奇观、数据驱动遭遇战配置（`encounters.json`，含 5 场正式遭遇战/Boss 战）、**第三幕同伴四力协战共鸣机制** |
 | **2D 正式美术资产** | ✅ 全主线齐备 | **7 张** 1280×720 厚涂暗黑奇幻背景 + **12 张** 675×900 透明 RGBA 人物差分立绘（含 `bg_spire_apex_core.png` 与面具碎裂差分 `archivist_unmasked.png`） |
-| **3D 正式模型与场地** | ✅ 全主线齐备 | **11 个** Blender 5.1.2 制作并配三渲二材质的 `.glb` 模型（6 个角色/Boss 模型 + 5 个独立 3D 战斗场地，含 `archivist_boss.glb` 与动态四环星穹场地 `apex_arena.glb`） |
+| **3D 正式模型与场地** | ✅ 次世代 PBR 升级完成 | **11 个** Blender 5.1.2 高精重构并带完整 MikkTSpace 切线与 UV 的 `.glb` 模型（6 个角色/Boss + 5 个建筑级战斗场地）+ **27 张** 1024×1024 无缝 PBR 贴图 + Forward+ 五场地独立光影导演（SSAO/SSIL/SSR/体积雾/定制天穹/`ReflectionProbe`） |
 | **自动化验证体系** | ✅ 100% 通过 | `tests/run_headless_tests.gd` 全部断言 0 失败；序章至第三幕终战（含三阶段破防、同伴四力共鸣、银面具碎裂与三大结局结算）全部通过无头实机烟雾测试 |
 
 ---
@@ -80,7 +80,15 @@
    - 程序化合成 **7 首差异化无缝循环暗黑古典奇幻 BGM**（主菜单星空 / 杂货铺日常 / 悬疑探索 / 骑士团战鼓 / 薇拉 3/4 拍星轨华尔兹 / 零号机械切分 / 沉默司铎《大统一之声》四声部史诗主题），切场景自动平滑 Crossfade 交叉淡化，并扩充三段终结斩与同伴共鸣和弦音效。
 3. **2D AVG 经典便利功能增强** ✅ 已完成
    - 升级 `scenes/vn/vn_scene.tscn` & `vn_controller.gd`，实装 **历史对话回看（Backlog：`L` 键 / 鼠标滚轮上滑，记录彩色对话、旁白与玩家抉择）**、**智能停顿自动播放（Auto：`A` 键，按字数动态计算阅读时长）** 与 **安全快进（Skip：按钮或按住 `Ctrl`，遇到选项/战斗/结局自动急停）**。
-4. **Windows 独立发行版导出** ⏳ 待执行
+4. **2026 次世代 3D 资产、PBR 材质与 Forward+ 电影级光影全面升级** ✅ 已完成
+   - **渲染基线与 1024px PBR 纹理库**：升级 `project.godot` 至 4096 级联软阴影 + 16x 各向异性过滤 + MSAA 4x/FXAA + 64³ 体积雾；通过 `tools/blender/generate_pbr_textures.py` 离线合成 9 组共 27 张 1024×1024 无缝 PBR 贴图（Albedo / Normal / ORM）。
+   - **次世代 PBR 与动态天穹着色器**：新增 `shaders/dark_fantasy_sky.gdshader`（针尖星海、球面星云、银边风暴云、残月与炼金极光）、`shaders/pbr_arena_surface.gdshader`（世界三平面 PBR + 坡度苔藓 + 有机水洼 SSR + 雨滴涟漪）与 `shaders/pbr_hero_character.gdshader`（锻钢/鎏金/黑曜石/织布微质感 + 暗景微轮廓光 + 受击闪白），重构 `gltf_model_loader.gd` 自动语义装配。
+   - **11 项 3D 资产高精重建**：通过 `tools/blender/build_arenas.py` 与 `tools/blender/build_characters.py` 全量重建 5 座哥特奇幻战斗场地（15k~32.8k tris，全 MikkTSpace 切线与批次合并）与 6 个高精主角/Boss 模型，100% 保留程序动画骨骼锚点。
+   - **五场地电影光影导演与画质档位**：新增 `scenes/combat/arena_lighting_director.gd`，为 5 关定制独立天穹、阴影主光、实用火盆/路灯/丁达尔光束、`FogVolume` 与单帧烘焙 `ReflectionProbe`，并在 `Esc` 暂停菜单新增「性能平衡 / 高画质 / 极致电影」三档实时切换与持久化（`user://theforce_graphics.json`）。
+   - **2026 电影级战斗 VFX v4.0 全面重制**：新增 4 张 512px 多通道 VFX 纹理与 `VfxMeshFactory` 有机 3D 曲面工厂，彻底消灭圆柱拼接闪电、圆锥柱、硬切球壳、霓虹甜甜圈与二维纸片刀光；实装屏幕空间空气折射与黑洞引力透镜（`vfx_distortion_wave.gdshader`）、深度缓冲软混合、3D 顶点噪声翻涌暗烟熔岩/瘴气羽流、24fps 分叉闪电带（`vfx_lightning_arc.gdshader`）、物理弹地黑体冷却火星池（`GPUParticlesCollisionBox3D`）与焦土灼刻地面法阵，全程保持 59 池化节点零卡顿运行。
+   - **电影级三幕大招演武导演系统（Ultimate Director v5.0）**：新增全屏径向模糊/色散震波/无白屏对比度冲击帧着色器（`shaders/ultimate_screen_fx.gdshader`）与导演层（`scenes/combat/vfx/ultimate_director.gd`，带羽化丝绸鎏金大招铭文横幅与影院黑边），联动 `CameraRig` 动态广角拉镜/荷倾、`ArenaLightingDirector` 场景压暗与雷暴闪光、`PlayerController` 举剑施法霸体姿势与 3 组程序化亚低音大招音效；全面重构 `MagicCircle3D` 为「聚势抽吸 → 顿帧爆发（26m 类星体双极喷流、10 块 1024px PBR 裂地玄武岩板块、2.2× 天裂雷枪、6 根锻钢熔岩封锁长枪、3 道衰败风刃）→ 坍缩超新星」三幕演武流程，并纳入 Vulkan PSO 预热实现首次施法零卡顿。
+   - **2026 次世代 28 骨蒙皮角色重塑与现代动作融合系统**：新增 `tools/blender/rig_and_anim_core.py` 并重构 `build_characters.py`，将全部 6 个角色/Boss 升级为平滑蒙皮 26~28 骨高精模型（7.5 头身雕塑头雕/厚实斜分暗发、兰斯锻钢半胸甲与双肩叠片哥特肩甲、卡西乌斯覆面骑士大头盔与红羽饰、沉默司铎褶皱圣袍、4 骨柔性披风链与 3 片开叉风衣摆），并直接在 `.glb` 内烘焙贝塞尔动力学动作库（主角 19 段含 360° 旋斩/裂地重劈/弓步突刺/星陨坠击，Boss/敌人各 5~9 段）；新增 `HumanoidMotionController` 实现平滑交叉融合、实时 4 骨弹簧阻尼披风物理与跑动侧倾，新增 `SwordRibbonTrail` 追踪真实 `Weapon.R` 剑刃轨迹拉出流光刃带。
+5. **Windows 独立发行版导出** ⏳ 待执行
    - 配置 Godot 4.7.2 Windows 导出模板（同样存放于 D 盘），导出可脱离编辑器直接双击运行的 `.exe` 试玩包。
 
 ---

@@ -88,6 +88,7 @@ var _chest_armillary: Node3D = null
 var _halo_pivot: Node3D = null
 var _orbs_pivot: Node3D = null
 var _barrier_shell: Node3D = null
+var _motion: HumanoidMotionController = null
 var _toon_mats: Array[ShaderMaterial] = []
 var _telegraph_mat: ShaderMaterial = null
 
@@ -103,6 +104,9 @@ func _ready() -> void:
 		_telegraph_mat.set_shader_parameter("accent_color", Color(1.0, 0.82, 0.38, 1.0))
 		_telegraph_mat.set_shader_parameter("intensity", 1.42)
 		_telegraph_mat.set_shader_parameter("fill_progress", 0.0)
+		var vor_t := VfxMeshFactory.get_vfx_texture("vfx_voronoi_energy")
+		if vor_t != null:
+			_telegraph_mat.set_shader_parameter("voronoi_tex", vor_t)
 		telegraph_ring.material_override = _telegraph_mat
 		telegraph_ring.visible = false
 
@@ -129,6 +133,11 @@ func _mount_model() -> void:
 	_barrier_shell = _model_root.find_child("BarrierShell", true, false) as Node3D
 	if _barrier_shell != null:
 		_barrier_shell.visible = false
+
+	_motion = HumanoidMotionController.new()
+	_motion.name = "HumanoidMotionController"
+	add_child(_motion)
+	_motion.setup(_model_root)
 
 
 func configure_profile(display_name: String, hp_val: float, _has_armor: bool, _extra: bool = false) -> void:
@@ -423,6 +432,9 @@ func _add_delayed_hazard(pos: Vector3, visual_size: float, hit_radius: float, de
 	mat.set_shader_parameter("intensity", 1.42)
 	mat.set_shader_parameter("spin_speed", 2.4 if kind == "lightning" else -1.8)
 	mat.set_shader_parameter("fill_progress", 0.0)
+	var vor_t := VfxMeshFactory.get_vfx_texture("vfx_voronoi_energy")
+	if vor_t != null:
+		mat.set_shader_parameter("voronoi_tex", vor_t)
 	disc.material_override = mat
 	holder.add_child(disc)
 
@@ -528,41 +540,25 @@ func _update_visuals(delta: float) -> void:
 	if _mask_shell != null:
 		_mask_shell.visible = not _mask_shattered
 
-	var r_arm := Vector3(-0.32, 0.0, -0.08)
-	var l_arm := Vector3(-0.28, 0.0, 0.12)
 	var is_windup := false
 	var show_nova := false
+	var anim_state := "idle"
 	match _state:
-		State.WINDUP_GRAVITY_WELL:
-			r_arm = Vector3(-1.80, 0.0, -0.25)
-			l_arm = Vector3(-1.45, 0.20, 0.28)
-			is_windup = true
-		State.WINDUP_ARC_LIGHTNING:
-			r_arm = Vector3(-2.15, -0.30, -0.40)
-			l_arm = Vector3(-0.90, 0.35, 0.15)
-			is_windup = true
-		State.WINDUP_DECAY_SLASH:
-			r_arm = Vector3(-1.50, -0.85, -0.45)
-			l_arm = Vector3(-0.60, 0.40, 0.25)
+		State.WINDUP_GRAVITY_WELL, State.WINDUP_ARC_LIGHTNING, State.WINDUP_DECAY_SLASH:
+			anim_state = "cast_windup"
 			is_windup = true
 		State.DECAY_SLASH:
-			r_arm = Vector3(-0.20, 1.15, 0.35)
+			anim_state = "slash"
 		State.WINDUP_STRONG_NOVA:
-			r_arm = Vector3(-2.35, 0.0, -0.60)
-			l_arm = Vector3(-2.35, 0.0, 0.60)
+			anim_state = "cast_windup"
 			is_windup = true
 			show_nova = true
 		State.STAGGERED:
-			r_arm = Vector3(0.45, 0.0, -0.50)
-			l_arm = Vector3(0.45, 0.0, 0.50)
+			anim_state = "staggered"
 
-	var k := clampf(delta * 12.0, 0.0, 1.0)
-	if _right_arm_pivot != null:
-		_right_arm_pivot.rotation = _right_arm_pivot.rotation.lerp(r_arm, k)
-	if _left_arm_pivot != null:
-		_left_arm_pivot.rotation = _left_arm_pivot.rotation.lerp(l_arm, k)
-	if _cape_pivot != null:
-		_cape_pivot.rotation.x = lerpf(_cape_pivot.rotation.x, 0.14 + sin(_anim_time * 2.8) * 0.08, k)
+	if _motion != null and _motion.is_rig_ready():
+		_motion.play_state(anim_state, 0.12, 1.3 if anim_state == "slash" else 1.0, false)
+		_motion.step_motion(delta, visual_root, velocity, true, 0.72 if is_windup else 0.30)
 
 	if telegraph_ring != null:
 		telegraph_ring.visible = show_nova

@@ -57,6 +57,7 @@ var _gyro_pivot: Node3D = null
 var _nodes_pivot: Node3D = null
 var _left_arm_pivot: Node3D = null
 var _right_arm_pivot: Node3D = null
+var _motion: HumanoidMotionController = null
 var _toon_mats: Array[ShaderMaterial] = []
 var _telegraph_mat: ShaderMaterial = null
 
@@ -72,6 +73,9 @@ func _ready() -> void:
 		_telegraph_mat.set_shader_parameter("accent_color", Color(0.95, 0.90, 0.62, 1.0))
 		_telegraph_mat.set_shader_parameter("intensity", 1.40)
 		_telegraph_mat.set_shader_parameter("fill_progress", 0.0)
+		var vor_t := VfxMeshFactory.get_vfx_texture("vfx_voronoi_energy")
+		if vor_t != null:
+			_telegraph_mat.set_shader_parameter("voronoi_tex", vor_t)
 		telegraph_ring.material_override = _telegraph_mat
 		telegraph_ring.visible = false
 
@@ -87,6 +91,11 @@ func _mount_model() -> void:
 	_nodes_pivot = _model_root.find_child("ForceNodesPivot", true, false) as Node3D
 	_left_arm_pivot = _model_root.find_child("LeftArmPivot", true, false) as Node3D
 	_right_arm_pivot = _model_root.find_child("RightArmPivot", true, false) as Node3D
+
+	_motion = HumanoidMotionController.new()
+	_motion.name = "HumanoidMotionController"
+	add_child(_motion)
+	_motion.setup(_model_root)
 
 
 func configure_profile(display_name: String, hp_val: float, _has_armor: bool, _extra: bool = false) -> void:
@@ -315,39 +324,30 @@ func _update_visuals(delta: float) -> void:
 	if _nodes_pivot != null:
 		_nodes_pivot.rotation.y -= delta * 2.1 * spin_mult
 
-	var l_arm := Vector3(-0.25, 0.0, 0.18)
-	var r_arm := Vector3(-0.25, 0.0, -0.18)
 	var is_windup := false
 	var show_nova := false
+	var anim_state := "idle"
 	match _state:
 		State.WINDUP_ARC_DASH:
-			l_arm = Vector3(-1.35, -0.35, 0.45)
-			r_arm = Vector3(-1.35, 0.35, -0.45)
+			anim_state = "cast_windup"
 			is_windup = true
 		State.ARC_DASH:
-			l_arm = Vector3(0.45, 0.25, 0.10)
-			r_arm = Vector3(0.45, -0.25, -0.10)
+			anim_state = "cast_release"
 		State.WINDUP_TWIN_CLEAVE:
-			l_arm = Vector3(-1.85, -0.5, 0.3)
-			r_arm = Vector3(-1.85, 0.5, -0.3)
+			anim_state = "cast_windup"
 			is_windup = true
 		State.TWIN_CLEAVE:
-			l_arm = Vector3(0.25, 0.85, -0.2)
-			r_arm = Vector3(0.25, -0.85, 0.2)
+			anim_state = "slash"
 		State.WINDUP_NOVA_RING:
-			l_arm = Vector3(-2.4, 0.0, 0.65)
-			r_arm = Vector3(-2.4, 0.0, -0.65)
+			anim_state = "cast_windup"
 			is_windup = true
 			show_nova = true
 		State.STAGGERED:
-			l_arm = Vector3(0.65, 0.0, 0.65)
-			r_arm = Vector3(0.65, 0.0, -0.65)
+			anim_state = "staggered"
 
-	var k := clampf(delta * 12.0, 0.0, 1.0)
-	if _left_arm_pivot != null:
-		_left_arm_pivot.rotation = _left_arm_pivot.rotation.lerp(l_arm, k)
-	if _right_arm_pivot != null:
-		_right_arm_pivot.rotation = _right_arm_pivot.rotation.lerp(r_arm, k)
+	if _motion != null and _motion.is_rig_ready():
+		_motion.play_state(anim_state, 0.12, 1.3 if anim_state == "slash" else 1.0, false)
+		_motion.step_motion(delta, visual_root, velocity, true, 0.45 if is_windup else 0.0)
 
 	if telegraph_ring != null:
 		telegraph_ring.visible = show_nova

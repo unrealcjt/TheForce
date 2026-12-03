@@ -58,6 +58,7 @@ var _left_arm_pivot: Node3D = null
 var _cape_pivot: Node3D = null
 var _left_leg_pivot: Node3D = null
 var _right_leg_pivot: Node3D = null
+var _motion: HumanoidMotionController = null
 var _toon_mats: Array[ShaderMaterial] = []
 var _telegraph_mat: ShaderMaterial = null
 
@@ -71,6 +72,9 @@ func _ready() -> void:
 		_telegraph_mat.set_shader_parameter("accent_color", Color(1.0, 0.78, 0.34, 1.0))
 		_telegraph_mat.set_shader_parameter("intensity", 1.38)
 		_telegraph_mat.set_shader_parameter("fill_progress", 0.0)
+		var vor_t := VfxMeshFactory.get_vfx_texture("vfx_voronoi_energy")
+		if vor_t != null:
+			_telegraph_mat.set_shader_parameter("voronoi_tex", vor_t)
 		telegraph_ring.material_override = _telegraph_mat
 		telegraph_ring.visible = false
 
@@ -95,6 +99,11 @@ func _mount_cassius_model() -> void:
 		_armor_shell.visible = true
 	if _alloy_core != null:
 		_alloy_core.visible = false
+
+	_motion = HumanoidMotionController.new()
+	_motion.name = "HumanoidMotionController"
+	add_child(_motion)
+	_motion.setup(_model_root)
 
 
 func configure_profile(display_name: String, hp_val: float, has_armor: bool, is_cassius: bool = true) -> void:
@@ -419,64 +428,39 @@ func _face_dir(dir: Vector3, weight: float) -> void:
 
 func _update_visuals(delta: float) -> void:
 	var horiz_speed := Vector2(velocity.x, velocity.z).length()
-	if horiz_speed > 0.3:
-		_walk_cycle += delta * (3.5 + horiz_speed * 0.9)
-	else:
-		_walk_cycle = lerpf(_walk_cycle, 0.0, delta * 6.0)
-
-	var leg_swing := sin(_walk_cycle) * minf(horiz_speed / BASE_MOVE_SPEED, 1.0) * 0.48
-	if _left_leg_pivot != null:
-		_left_leg_pivot.rotation.x = lerpf(_left_leg_pivot.rotation.x, leg_swing, clampf(delta * 12.0, 0.0, 1.0))
-	if _right_leg_pivot != null:
-		_right_leg_pivot.rotation.x = lerpf(_right_leg_pivot.rotation.x, -leg_swing, clampf(delta * 12.0, 0.0, 1.0))
-
-	var r_arm_target := Vector3(-0.25, 0.0, 0.0)
-	var l_arm_target := Vector3(-0.45, 0.25, 0.0)
-	var torso_pitch := 0.0
 	var is_windup := false
 	var show_slam_ring := false
+	var anim_state := "walk" if horiz_speed > 0.45 else "idle"
+	var anim_spd := clampf(horiz_speed / BASE_MOVE_SPEED, 0.75, 1.35) if anim_state == "walk" else 1.0
 
 	match _state:
 		State.WINDUP_SLASH:
-			r_arm_target = Vector3(-1.85, -0.55, -0.35)
+			anim_state = "windup_slash"
 			is_windup = true
 		State.SLASH:
-			r_arm_target = Vector3(-0.35, 1.15, 0.35)
+			anim_state = "slash"
+			anim_spd = 1.45
 		State.WINDUP_SHIELD_BASH:
-			l_arm_target = Vector3(-1.25, -0.35, 0.25)
-			torso_pitch = 0.14
+			anim_state = "windup_shield_bash"
 			is_windup = true
 		State.SHIELD_BASH:
-			l_arm_target = Vector3(-1.45, -0.65, 0.1)
-			torso_pitch = 0.28
+			anim_state = "shield_bash"
+			anim_spd = 1.35
 		State.WINDUP_HEAVY_SLAM:
-			r_arm_target = Vector3(-2.65, 0.0, 0.0)
-			l_arm_target = Vector3(-1.95, -0.3, 0.0)
-			torso_pitch = -0.15
+			anim_state = "windup_heavy_slam"
 			is_windup = true
 			show_slam_ring = true
 		State.HEAVY_SLAM:
-			r_arm_target = Vector3(0.15, 0.0, 0.0)
-			torso_pitch = 0.32
+			anim_state = "heavy_slam"
+			anim_spd = 1.35
 		State.STAGGERED:
-			r_arm_target = Vector3(0.35, -0.3, 0.25)
-			l_arm_target = Vector3(0.25, 0.3, -0.25)
-			torso_pitch = 0.36
-			visual_root.position.y = lerpf(visual_root.position.y, -0.28, delta * 8.0)
-		_:
-			visual_root.position.y = lerpf(visual_root.position.y, 0.0, delta * 8.0)
+			anim_state = "staggered"
 
-	if _state != State.STAGGERED:
-		visual_root.position.y = lerpf(visual_root.position.y, 0.0, delta * 8.0)
+	visual_root.position.y = lerpf(visual_root.position.y, 0.0, delta * 8.0)
 
-	if _right_arm_pivot != null:
-		_right_arm_pivot.rotation = _right_arm_pivot.rotation.lerp(r_arm_target, clampf(delta * 14.0, 0.0, 1.0))
-	if _left_arm_pivot != null:
-		_left_arm_pivot.rotation = _left_arm_pivot.rotation.lerp(l_arm_target, clampf(delta * 12.0, 0.0, 1.0))
-	if _torso_pivot != null:
-		_torso_pivot.rotation.x = lerpf(_torso_pivot.rotation.x, torso_pitch, clampf(delta * 10.0, 0.0, 1.0))
-	if _cape_pivot != null:
-		_cape_pivot.rotation.x = lerpf(_cape_pivot.rotation.x, -clampf(horiz_speed * 0.07, 0.0, 0.42), clampf(delta * 8.0, 0.0, 1.0))
+	if _motion != null and _motion.is_rig_ready():
+		_motion.play_state(anim_state, 0.10, anim_spd, false)
+		_motion.step_motion(delta, visual_root, velocity, false, 0.65 if is_windup else 0.0)
 
 	telegraph_ring.visible = show_slam_ring
 	if show_slam_ring:

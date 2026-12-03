@@ -66,6 +66,7 @@ var _left_arm_pivot: Node3D = null
 var _cape_pivot: Node3D = null
 var _halo_pivot: Node3D = null
 var _barrier_mesh: Node3D = null
+var _motion: HumanoidMotionController = null
 var _toon_mats: Array[ShaderMaterial] = []
 
 
@@ -89,6 +90,11 @@ func _mount_vera_model() -> void:
 	_barrier_mesh = _model_root.find_child("GravityBarrierMesh", true, false) as Node3D
 	if _barrier_mesh != null:
 		_barrier_mesh.visible = false
+
+	_motion = HumanoidMotionController.new()
+	_motion.name = "HumanoidMotionController"
+	add_child(_motion)
+	_motion.setup(_model_root)
 
 
 func configure_profile(display_name: String, hp_val: float, _has_armor: bool, _extra: bool = false) -> void:
@@ -323,6 +329,9 @@ func _spawn_orbital_gravity_wells() -> void:
 		mat.set_shader_parameter("intensity", 1.42)
 		mat.set_shader_parameter("spin_speed", -2.0)
 		mat.set_shader_parameter("fill_progress", 0.0)
+		var vor_t := VfxMeshFactory.get_vfx_texture("vfx_voronoi_energy")
+		if vor_t != null:
+			mat.set_shader_parameter("voronoi_tex", vor_t)
 		disc.material_override = mat
 		get_parent().add_child(disc)
 		disc.global_position = pos
@@ -377,32 +386,25 @@ func _update_visuals(delta: float) -> void:
 			_barrier_mesh.rotation.y += delta * 2.2
 			_barrier_mesh.rotation.x = sin(_float_time * 2.0) * 0.25
 
-	var r_arm := Vector3(-0.35, 0.0, 0.0)
-	var l_arm := Vector3(-0.30, 0.0, 0.12)
 	var is_windup := false
+	var anim_state := "idle"
 	match _state:
 		State.WINDUP_GRAVITY_WELL:
-			r_arm = Vector3(-1.85, 0.0, -0.25)
-			l_arm = Vector3(-1.35, 0.25, 0.25)
+			anim_state = "cast_windup"
 			is_windup = true
 		State.CAST_GRAVITY_WELL:
-			r_arm = Vector3(-0.85, 0.0, 0.15)
+			anim_state = "cast_release"
 		State.WINDUP_TIDAL_SWEEP:
-			r_arm = Vector3(-1.55, -0.75, -0.45)
+			anim_state = "cast_windup"
 			is_windup = true
 		State.TIDAL_SWEEP:
-			r_arm = Vector3(-0.25, 1.05, 0.35)
+			anim_state = "slash"
 		State.STAGGERED:
-			r_arm = Vector3(0.25, 0.0, -0.35)
-			l_arm = Vector3(0.25, 0.0, 0.35)
+			anim_state = "staggered"
 
-	var k := clampf(delta * 12.0, 0.0, 1.0)
-	if _right_arm_pivot != null:
-		_right_arm_pivot.rotation = _right_arm_pivot.rotation.lerp(r_arm, k)
-	if _left_arm_pivot != null:
-		_left_arm_pivot.rotation = _left_arm_pivot.rotation.lerp(l_arm, k)
-	if _cape_pivot != null:
-		_cape_pivot.rotation.x = lerpf(_cape_pivot.rotation.x, 0.18 + sin(_float_time * 3.0) * 0.08, k)
+	if _motion != null and _motion.is_rig_ready():
+		_motion.play_state(anim_state, 0.12, 1.25 if anim_state == "slash" else 1.0, false)
+		_motion.step_motion(delta, visual_root, velocity, true, 0.65 if is_windup else 0.25)
 
 	var flash := maxf(_hit_flash, 0.45 if is_windup else 0.0)
 	var fcol := Color(0.76, 0.44, 1.0, 1.0) if is_windup else Color(0.45, 0.90, 1.0, 1.0)

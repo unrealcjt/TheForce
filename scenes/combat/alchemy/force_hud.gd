@@ -29,12 +29,22 @@ extends CanvasLayer
 @onready var mute_btn: Button = $Root/PauseOverlay/PausePanel/VBox/VolumeRow/MuteButton
 @onready var bgm_slider: HSlider = $Root/PauseOverlay/PausePanel/VBox/BgmRow/BgmSlider
 @onready var sfx_slider: HSlider = $Root/PauseOverlay/PausePanel/VBox/SfxRow/SfxSlider
+@onready var quality_btn: Button = $Root/PauseOverlay/PausePanel/VBox/QualityRow/QualityButton
 @onready var restart_btn: Button = $Root/PauseOverlay/PausePanel/VBox/RestartButton
+
+const GRAPHICS_CONFIG_PATH := "user://theforce_graphics.json"
+const QUALITY_ORDER := ["balanced", "high", "ultra"]
+const QUALITY_DESC := {
+	"balanced": "性能平衡（SSAO + 深度雾 · 流畅优先）",
+	"high": "高画质（SSAO/SSIL/SSR/体积雾 · 推荐）",
+	"ultra": "极致电影（全特效 + 48步镜面反射）",
+}
 
 var _encounter_id: String = "ch0_boss_warden"
 var _total_enemies: int = 1
 var _bark_timer: float = 0.0
 var _bark_queue: Array[Dictionary] = []
+var _quality_preset: String = "high"
 
 
 func _ready() -> void:
@@ -71,6 +81,14 @@ func _ready() -> void:
 	mute_btn.pressed.connect(func() -> void:
 		AudioManager.set_muted(not AudioManager.is_muted())
 		_sync_audio_controls()
+	)
+	_load_quality_preset()
+	_sync_quality_control()
+	quality_btn.pressed.connect(func() -> void:
+		var idx := QUALITY_ORDER.find(_quality_preset)
+		_quality_preset = QUALITY_ORDER[(idx + 1) % QUALITY_ORDER.size()] if idx >= 0 else "high"
+		_sync_quality_control()
+		EventBus.graphics_quality_changed.emit(_quality_preset)
 	)
 
 	_refresh_intel_hint()
@@ -118,12 +136,28 @@ func _sync_audio_controls() -> void:
 	mute_btn.text = "已静音" if AudioManager.is_muted() else "声音开"
 
 
+func _load_quality_preset() -> void:
+	if FileAccess.file_exists(GRAPHICS_CONFIG_PATH):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(GRAPHICS_CONFIG_PATH))
+		if parsed is Dictionary:
+			var p := String((parsed as Dictionary).get("quality_preset", "high"))
+			if QUALITY_ORDER.has(p):
+				_quality_preset = p
+
+
+func _sync_quality_control() -> void:
+	if quality_btn != null:
+		quality_btn.text = String(QUALITY_DESC.get(_quality_preset, QUALITY_DESC["high"]))
+
+
 func set_pause_visible(show_pause: bool) -> void:
 	pause_overlay.visible = show_pause
 	get_tree().paused = show_pause
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if show_pause else Input.MOUSE_MODE_CAPTURED
 	if show_pause:
 		_sync_audio_controls()
+		_load_quality_preset()
+		_sync_quality_control()
 
 
 func toggle_help() -> void:

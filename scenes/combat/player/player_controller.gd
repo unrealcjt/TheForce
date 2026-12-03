@@ -75,6 +75,8 @@ var _is_guarding: bool = false
 var _is_channeling: bool = false
 var _hit_flash: float = 0.0
 var _slash_vfx_timer: float = 0.0
+var _ult_cast_timer: float = 0.0
+var _ult_cast_duration: float = 0.36
 var _weapon_buff_timer: float = 0.0
 var _weapon_damage_mult: float = 1.0
 var _speed_boost_timer: float = 0.0
@@ -87,8 +89,10 @@ var _barked_first_force := false
 var _barked_first_channel := false
 var _barked_first_fusion := false
 
-# GLB 模型关节与材质引用
+# GLB 模型骨骼动作系统、真剑尖流光带与兼容关节引用
 var _model_root: Node3D = null
+var _motion: HumanoidMotionController = null
+var _sword_trail: SwordRibbonTrail = null
 var _torso_pivot: Node3D = null
 var _right_arm_pivot: Node3D = null
 var _left_arm_pivot: Node3D = null
@@ -97,6 +101,10 @@ var _cape_pivot: Node3D = null
 var _left_leg_pivot: Node3D = null
 var _right_leg_pivot: Node3D = null
 var _toon_mats: Array[ShaderMaterial] = []
+var _parry_anim_timer: float = 0.0
+var _hit_react_timer: float = 0.0
+var _plunge_land_timer: float = 0.0
+var _active_trail_color: Color = Color(0.28, 0.86, 1.0, 1.0)
 
 var _foot_ring_mat: ShaderMaterial = null
 var _slash_shader_mat: ShaderMaterial = null
@@ -107,9 +115,24 @@ func _ready() -> void:
 	_mount_lance_model()
 	if foot_ring != null and foot_ring.material_override is ShaderMaterial:
 		_foot_ring_mat = (foot_ring.material_override as ShaderMaterial).duplicate() as ShaderMaterial
+		var vor_tex := VfxMeshFactory.get_vfx_texture("vfx_voronoi_energy")
+		var cld_tex := VfxMeshFactory.get_vfx_texture("vfx_fbm_cloud")
+		if vor_tex != null:
+			_foot_ring_mat.set_shader_parameter("voronoi_tex", vor_tex)
+		if cld_tex != null:
+			_foot_ring_mat.set_shader_parameter("cloud_tex", cld_tex)
 		foot_ring.material_override = _foot_ring_mat
 	if slash_arc != null and slash_arc.material_override is ShaderMaterial:
+		slash_arc.mesh = VfxMeshFactory.get_curved_slash_mesh()
 		_slash_shader_mat = (slash_arc.material_override as ShaderMaterial).duplicate() as ShaderMaterial
+		var sb_tex := VfxMeshFactory.get_vfx_texture("vfx_slash_brush")
+		var sc_tex := VfxMeshFactory.get_vfx_texture("vfx_fbm_cloud")
+		if sb_tex != null:
+			_slash_shader_mat.set_shader_parameter("slash_brush_tex", sb_tex)
+		if sc_tex != null:
+			_slash_shader_mat.set_shader_parameter("cloud_tex", sc_tex)
+		_slash_shader_mat.set_shader_parameter("hdr_intensity", 1.95)
+		_slash_shader_mat.set_shader_parameter("distortion_strength", 0.026)
 		slash_arc.material_override = _slash_shader_mat
 		slash_arc.visible = false
 
@@ -131,6 +154,16 @@ func _mount_lance_model() -> void:
 	_cape_pivot = _model_root.find_child("CapePivot", true, false) as Node3D
 	_left_leg_pivot = _model_root.find_child("LeftLegPivot", true, false) as Node3D
 	_right_leg_pivot = _model_root.find_child("RightLegPivot", true, false) as Node3D
+
+	_motion = HumanoidMotionController.new()
+	_motion.name = "HumanoidMotionController"
+	add_child(_motion)
+	_motion.setup(_model_root)
+
+	_sword_trail = SwordRibbonTrail.new()
+	_sword_trail.name = "SwordRibbonTrail"
+	add_child(_sword_trail)
+	_sword_trail.bind_blade_sockets(_model_root)
 
 
 func initialize_combat(targets_arg: Variant, start_force: Dictionary, enc_id: String = "ch0_boss_warden") -> void:
@@ -499,6 +532,8 @@ func _try_dodge() -> void:
 		dir = visual_root.global_transform.basis.z
 	_dodge_dir = dir.normalized()
 	_dodge_timer = 0.24 if airborne else DODGE_DURATION
+	if _motion != null and _motion.is_rig_ready():
+		_motion.play_state("dodge_dash", 0.06, 1.48, true)
 	if airborne:
 		_air_dodge_used = true
 		velocity.y = maxf(velocity.y, 1.2)
@@ -569,18 +604,27 @@ func _try_attack(attack_type: String) -> void:
 					_attack_duration = 0.30
 					_attack_timer = 0.30
 					_attack_lunge_vel = fwd * 3.4
+					_active_trail_color = AlchemyResolver.ELEMENT_META["E"]["color"]
+					if _motion != null and _motion.is_rig_ready():
+						_motion.play_state("attack_light_1", 0.06, 1.65, true)
 					_trigger_slash_vfx("E", Vector3(0.0, 0.0, 0.22))
 					AudioManager.play_sfx("slash_light", -5.5, 1.00, 0.03)
 				2:
 					_attack_duration = 0.32
 					_attack_timer = 0.32
 					_attack_lunge_vel = fwd * 4.2
+					_active_trail_color = AlchemyResolver.ELEMENT_META["E"]["color"]
+					if _motion != null and _motion.is_rig_ready():
+						_motion.play_state("attack_light_2", 0.06, 1.60, true)
 					_trigger_slash_vfx("E", Vector3(0.18, 0.0, -0.52))
 					AudioManager.play_sfx("slash_light", -5.0, 1.16, 0.03)
 				_:
 					_attack_duration = 0.42
 					_attack_timer = 0.42
 					_attack_lunge_vel = fwd * 6.4
+					_active_trail_color = Color(0.45, 0.94, 1.0, 1.0)
+					if _motion != null and _motion.is_rig_ready():
+						_motion.play_state("attack_light_3", 0.06, 1.72, true)
 					_trigger_slash_vfx("E", Vector3(0.06, 0.0, 0.05))
 					AudioManager.play_sfx("slash_combo_finisher", -3.0, 0.96, 0.02)
 		"air_light":
@@ -592,6 +636,9 @@ func _try_attack(attack_type: String) -> void:
 			_air_hang_timer = 0.24
 			velocity.y = maxf(velocity.y, 4.1)
 			_attack_lunge_vel = fwd * 4.8
+			_active_trail_color = AlchemyResolver.ELEMENT_META["E"]["color"]
+			if _motion != null and _motion.is_rig_ready():
+				_motion.play_state("air_slash_1" if _air_slash_count == 1 else "air_slash_2", 0.05, 1.55, true)
 			var tilt := Vector3(0.28, 0.0, 0.48) if _air_slash_count == 1 else Vector3(-0.24, 0.0, -0.58)
 			_trigger_slash_vfx("E", tilt)
 			AudioManager.play_sfx("slash_light", -4.8, 1.18 if _air_slash_count == 1 else 1.30, 0.03)
@@ -601,6 +648,9 @@ func _try_attack(attack_type: String) -> void:
 			_attack_duration = 0.56
 			_attack_timer = 0.56
 			_attack_lunge_vel = fwd * 4.6
+			_active_trail_color = AlchemyResolver.ELEMENT_META["G"]["color"]
+			if _motion != null and _motion.is_rig_ready():
+				_motion.play_state("attack_heavy", 0.08, 1.48, true)
 			_trigger_slash_vfx("G", Vector3(0.0, 0.0, 1.48))
 			AudioManager.play_sfx("slash_heavy", -3.5)
 		"plunge":
@@ -614,6 +664,9 @@ func _try_attack(attack_type: String) -> void:
 			_air_hang_timer = 0.0
 			_attack_lunge_vel = fwd * 5.2
 			velocity.y = -19.5
+			_active_trail_color = AlchemyResolver.ELEMENT_META["G"]["color"]
+			if _motion != null and _motion.is_rig_ready():
+				_motion.play_state("plunge_fall", 0.06, 1.2, true)
 			_trigger_slash_vfx("G", Vector3(0.15, 0.0, 1.54))
 			AudioManager.play_sfx("slash_heavy", -3.0, 1.22, 0.03)
 		"decay":
@@ -623,6 +676,9 @@ func _try_attack(attack_type: String) -> void:
 			_attack_duration = dur
 			_attack_timer = dur
 			_attack_lunge_vel = fwd * (6.2 if _post_dodge_window > 0.0 else 4.4)
+			_active_trail_color = AlchemyResolver.ELEMENT_META["W"]["color"]
+			if _motion != null and _motion.is_rig_ready():
+				_motion.play_state("attack_decay", 0.06, 1.65, true)
 			_trigger_slash_vfx("W", Vector3(0.28, 0.0, -0.35))
 			AudioManager.play_sfx("slash_decay", -4.5)
 		"air_decay":
@@ -634,6 +690,9 @@ func _try_attack(attack_type: String) -> void:
 			_air_hang_timer = 0.14
 			_attack_lunge_vel = fwd * 12.2
 			velocity.y = -4.2
+			_active_trail_color = AlchemyResolver.ELEMENT_META["W"]["color"]
+			if _motion != null and _motion.is_rig_ready():
+				_motion.play_state("attack_decay", 0.05, 1.75, true)
 			_trigger_slash_vfx("W", Vector3(0.36, 0.0, -0.42))
 			AudioManager.play_sfx("slash_decay", -3.8, 1.16, 0.03)
 	_emit_vitals()
@@ -643,8 +702,11 @@ func _execute_plunge_impact() -> void:
 	_is_plunging = false
 	_attack_hit_applied = true
 	_attack_timer = 0.24
+	_plunge_land_timer = 0.36
 	_attack_lunge_vel = Vector3.ZERO
 	_current_attack_type = "plunge"
+	if _motion != null and _motion.is_rig_ready():
+		_motion.play_state("plunge_land", 0.05, 1.65, true)
 
 	var col: Color = AlchemyResolver.ELEMENT_META["G"]["color"]
 	var impact_pos := global_position + Vector3(0.0, 0.12, 0.0)
@@ -817,6 +879,20 @@ func _try_cast_magic_circle() -> void:
 	circle.global_position = spawn_pos
 	circle.call("setup", recipe, enemy_targets, self)
 
+	# 触发 0.36s 英雄级无敌施法起手姿态（高举符文长剑引律 -> 爆发顿帧挥斩）+ 面向施法点
+	_ult_cast_timer = _ult_cast_duration
+	_hurt_invuln_timer = maxf(_hurt_invuln_timer, 0.55)
+	_hit_flash = 0.65
+	_active_trail_color = recipe.get("primary_color", Color(0.56, 0.24, 0.96))
+	if _motion != null and _motion.is_rig_ready():
+		_motion.play_state("ult_cast", 0.07, 1.45, true)
+	var to_spell := spawn_pos - global_position
+	to_spell.y = 0.0
+	if to_spell.length_squared() > 0.04 and visual_root != null:
+		visual_root.rotation.y = atan2(to_spell.x, to_spell.z)
+	var pc: Color = recipe.get("primary_color", Color(0.56, 0.24, 0.96))
+	EventBus.combat_vfx_requested.emit("force_inject", global_position + Vector3(0.0, 1.45, 0.0), pc, 1.55)
+
 	EventBus.magic_circle_deployed.emit(recipe, spawn_pos)
 	_emit_force_state()
 
@@ -857,6 +933,9 @@ func receive_boss_attack(raw_damage: float, boss_node: Node3D, is_ground_attack:
 	if _parry_timer > 0.0:
 		_add_force("S", 28.0, true)
 		stamina = minf(max_stamina, stamina + 20.0)
+		_parry_anim_timer = 0.32
+		if _motion != null and _motion.is_rig_ready():
+			_motion.play_state("parry_deflect", 0.04, 1.50, true)
 		AudioManager.play_sfx("perfect_parry", -1.5, 1.0, 0.03)
 		var clash_pos := global_position.lerp(boss_node.global_position, 0.5) + Vector3(0, 1.25, 0) if boss_node != null else global_position + Vector3(0, 1.25, 0)
 		EventBus.combat_vfx_requested.emit("parry_clash", clash_pos, Color(1.0, 0.88, 0.45), 1.2)
@@ -893,6 +972,9 @@ func receive_boss_attack(raw_damage: float, boss_node: Node3D, is_ground_attack:
 			if away.length_squared() > 0.001:
 				_knockback_vel = away.normalized() * 6.5
 		AudioManager.play_sfx("player_hurt", -2.5)
+		_hit_react_timer = 0.28
+		if _motion != null and _motion.is_rig_ready():
+			_motion.play_state("hit_react", 0.05, 1.35, true)
 		EventBus.combat_vfx_requested.emit("hit_sparks", global_position + Vector3(0, 1.15, 0), Color(1.0, 0.25, 0.2), 1.1)
 		EventBus.camera_shake_requested.emit(0.38)
 
@@ -967,79 +1049,48 @@ func _add_force(elem: String, amount: float, from_martial: bool) -> void:
 
 func _update_visuals(delta: float) -> void:
 	var horiz_speed := Vector2(velocity.x, velocity.z).length()
-	if horiz_speed > 0.35 and _dodge_timer <= 0.0:
-		_run_cycle += delta * (4.5 + horiz_speed * 1.15)
-	else:
-		_run_cycle = lerpf(_run_cycle, 0.0, delta * 8.0)
-
-	# 闪避前倾 / 跳跃滞空 / 坠击俯冲姿态
 	var airborne := not is_on_floor()
-	if _model_root != null:
-		var body_pitch := 0.55 if _dodge_timer > 0.0 else (0.30 if _is_plunging else (0.14 if airborne and velocity.y > 0.0 else 0.0))
-		_model_root.rotation.x = lerpf(_model_root.rotation.x, body_pitch, clampf(delta * 16.0, 0.0, 1.0))
 
-	# 腿部奔跑摆动 / 空中收膝跃姿
-	var leg_swing := sin(_run_cycle) * minf(horiz_speed / BASE_MOVE_SPEED, 1.0) * 0.65
-	var l_leg_target := -0.78 if airborne else leg_swing
-	var r_leg_target := 0.42 if airborne else -leg_swing
-	if _left_leg_pivot != null:
-		_left_leg_pivot.rotation.x = lerpf(_left_leg_pivot.rotation.x, l_leg_target, clampf(delta * 16.0, 0.0, 1.0))
-	if _right_leg_pivot != null:
-		_right_leg_pivot.rotation.x = lerpf(_right_leg_pivot.rotation.x, r_leg_target, clampf(delta * 16.0, 0.0, 1.0))
+	if _ult_cast_timer > 0.0:
+		_ult_cast_timer = maxf(0.0, _ult_cast_timer - delta)
+	if _parry_anim_timer > 0.0:
+		_parry_anim_timer = maxf(0.0, _parry_anim_timer - delta)
+	if _hit_react_timer > 0.0:
+		_hit_react_timer = maxf(0.0, _hit_react_timer - delta)
+	if _plunge_land_timer > 0.0:
+		_plunge_land_timer = maxf(0.0, _plunge_land_timer - delta)
 
-	# 披风随速度、跳跃高度与引导飘扬
-	if _cape_pivot != null:
-		var cape_lift := clampf(horiz_speed * 0.065, 0.0, 0.48) + (0.22 if _is_channeling else 0.0) + (0.48 if airborne else 0.0) + sin(_run_cycle * 1.4) * 0.05
-		_cape_pivot.rotation.x = lerpf(_cape_pivot.rotation.x, -minf(cape_lift, 0.85), clampf(delta * 10.0, 0.0, 1.0))
+	# 2026 现代骨骼动作状态机 + 4 骨弹簧披风物理 + 真剑尖流光带（彻底告别刚体木偶！）
+	if _motion != null and _motion.is_rig_ready():
+		var in_one_shot := (
+			_ult_cast_timer > 0.0
+			or _attack_timer > 0.0
+			or _dodge_timer > 0.0
+			or _parry_anim_timer > 0.0
+			or _hit_react_timer > 0.0
+			or _plunge_land_timer > 0.0
+		)
+		if _is_plunging:
+			_motion.play_state("plunge_fall", 0.08, 1.15, false)
+		elif not in_one_shot:
+			if airborne:
+				_motion.play_state("jump_rise" if velocity.y > 0.5 else "jump_fall", 0.12, 1.0, false)
+			elif _is_guarding:
+				_motion.play_state("guard", 0.10, 1.0, false)
+			elif _is_channeling:
+				_motion.play_state("channel", 0.12, 1.0, false)
+			elif horiz_speed > 0.45:
+				var run_spd := clampf(horiz_speed / BASE_MOVE_SPEED, 0.72, 1.45)
+				_motion.play_state("run", 0.12, run_spd, false)
+			else:
+				_motion.play_state("idle", 0.16, 1.0, false)
 
-	# 右臂/躯干/剑招姿态
-	var r_arm_target := Vector3(-0.22 - leg_swing * 0.35, 0.0, 0.0)
-	var l_arm_target := Vector3(leg_swing * 0.35, 0.0, 0.0)
-	var torso_yaw := 0.0
+		var wind_boost := (1.35 if _ult_cast_timer > 0.0 else 0.0) + (0.45 if _is_channeling else 0.0) + (0.65 if _attack_timer > 0.0 else 0.0)
+		_motion.step_motion(delta, visual_root, velocity, airborne, wind_boost)
 
-	if _is_plunging:
-		r_arm_target = Vector3(-2.65, 0.08, 0.0)
-		l_arm_target = Vector3(-1.95, -0.20, 0.15)
-		torso_yaw = 0.0
-	elif _attack_timer > 0.0:
-		match _current_attack_type:
-			"light":
-				if _light_combo_step == 1:
-					r_arm_target = Vector3(-1.05, 0.90, -0.45)
-					torso_yaw = 0.42
-				elif _light_combo_step == 2:
-					r_arm_target = Vector3(-1.55, -0.85, 0.42)
-					l_arm_target = Vector3(-0.45, 0.35, 0.15)
-					torso_yaw = -0.48
-				else:
-					# 三段回旋终结斩：大幅度蓄势横扫旋转
-					var prog := 1.0 - (_attack_timer / maxf(_attack_duration, 0.1))
-					r_arm_target = Vector3(-1.30, lerpf(-1.10, 1.35, prog), -0.35)
-					l_arm_target = Vector3(-0.70, -0.45, 0.30)
-					torso_yaw = lerpf(-0.75, 0.85, prog)
-			"air_light":
-				var sign_a := 1.0 if _air_slash_count == 1 else -1.0
-				r_arm_target = Vector3(-1.35, 0.95 * sign_a, -0.45 * sign_a)
-				torso_yaw = 0.52 * sign_a
-			"heavy", "plunge":
-				r_arm_target = Vector3(-2.05 if _attack_timer > 0.32 else -0.45, 0.15, 0.15)
-				torso_yaw = -0.25 if _attack_timer > 0.32 else 0.35
-			"decay", "air_decay":
-				r_arm_target = Vector3(-1.35, -0.25, -0.25)
-				torso_yaw = -0.32
-	elif _is_guarding:
-		r_arm_target = Vector3(-1.15, 0.72, 0.65)
-		l_arm_target = Vector3(-0.65, -0.35, 0.2)
-	elif _is_channeling:
-		r_arm_target = Vector3(-1.45, -0.25, -0.20)
-		l_arm_target = Vector3(-1.15, 0.25, 0.20)
-
-	if _right_arm_pivot != null:
-		_right_arm_pivot.rotation = _right_arm_pivot.rotation.lerp(r_arm_target, clampf(delta * 18.0, 0.0, 1.0))
-	if _left_arm_pivot != null:
-		_left_arm_pivot.rotation = _left_arm_pivot.rotation.lerp(l_arm_target, clampf(delta * 14.0, 0.0, 1.0))
-	if _torso_pivot != null:
-		_torso_pivot.rotation.y = lerpf(_torso_pivot.rotation.y, torso_yaw, clampf(delta * 14.0, 0.0, 1.0))
+		if _sword_trail != null:
+			var swinging := (_attack_timer > 0.04) or (_ult_cast_timer > 0.02 and _ult_cast_timer < 0.14) or (_parry_anim_timer > 0.12)
+			_sword_trail.set_trail_active(swinging, _active_trail_color)
 
 	# 新月刀光扫光推进
 	if slash_arc != null and _slash_shader_mat != null:

@@ -49,6 +49,7 @@ var _left_arm_pivot: Node3D = null
 var _cape_pivot: Node3D = null
 var _left_leg_pivot: Node3D = null
 var _right_leg_pivot: Node3D = null
+var _motion: HumanoidMotionController = null
 var _toon_mats: Array[ShaderMaterial] = []
 
 
@@ -70,6 +71,11 @@ func _mount_scout_model() -> void:
 	_cape_pivot = _model_root.find_child("CapePivot", true, false) as Node3D
 	_left_leg_pivot = _model_root.find_child("LeftLegPivot", true, false) as Node3D
 	_right_leg_pivot = _model_root.find_child("RightLegPivot", true, false) as Node3D
+
+	_motion = HumanoidMotionController.new()
+	_motion.name = "HumanoidMotionController"
+	add_child(_motion)
+	_motion.setup(_model_root)
 
 
 func configure_profile(display_name: String, hp_val: float, has_armor: bool, flank: float = 1.0) -> void:
@@ -258,52 +264,26 @@ func _update_visual_feedback(delta: float) -> void:
 		return
 
 	var horiz_spd := Vector2(velocity.x, velocity.z).length()
-	if horiz_spd > 0.35:
-		_walk_cycle += delta * horiz_spd * 2.1
-	var leg_swing := sin(_walk_cycle) * 0.50 if horiz_spd > 0.35 else 0.0
-
-	var torso_pitch := 0.0
-	var torso_yaw := 0.0
-	var r_arm := Vector3(0.0, 0.0, 0.0)
-	var l_arm := Vector3(0.18, 0.0, 0.0)
-	var cape_pitch := 0.14 + clampf(horiz_spd * 0.05, 0.0, 0.45)
+	var anim_state := "run" if horiz_spd > 0.45 else "idle"
+	var anim_spd := clampf(horiz_spd / BASE_MOVE_SPEED, 0.75, 1.45) if anim_state == "run" else 1.0
 
 	match _state:
-		State.APPROACH:
-			torso_pitch = 0.08
-			r_arm = Vector3(0.28 + leg_swing * 0.2, 0.0, -0.08)
 		State.WINDUP_SLASH:
-			torso_yaw = -0.58
-			r_arm = Vector3(-1.35, -0.25, -0.55)
+			anim_state = "windup_slash"
 		State.SLASH:
-			torso_yaw = 0.68
-			r_arm = Vector3(0.65, 0.72, 0.25)
+			anim_state = "slash"
+			anim_spd = 1.45
 		State.WINDUP_LUNGE:
-			torso_pitch = 0.26
-			r_arm = Vector3(-0.75, 0.0, -0.25)
+			anim_state = "windup_lunge"
 		State.LUNGE:
-			torso_pitch = 0.38
-			r_arm = Vector3(1.15, 0.0, 0.0)
-			cape_pitch = 0.65
+			anim_state = "lunge"
+			anim_spd = 1.40
 		State.STAGGERED:
-			torso_pitch = 0.32
-			r_arm = Vector3(0.35, 0.0, -0.55)
-			l_arm = Vector3(0.35, 0.0, 0.55)
+			anim_state = "staggered"
 
-	var k := clampf(delta * 14.0, 0.0, 1.0)
-	if _torso_pivot != null:
-		_torso_pivot.rotation.x = lerpf(_torso_pivot.rotation.x, torso_pitch, k)
-		_torso_pivot.rotation.y = lerpf(_torso_pivot.rotation.y, torso_yaw, k)
-	if _right_arm_pivot != null:
-		_right_arm_pivot.rotation = _right_arm_pivot.rotation.lerp(r_arm, k)
-	if _left_arm_pivot != null:
-		_left_arm_pivot.rotation = _left_arm_pivot.rotation.lerp(l_arm, k)
-	if _cape_pivot != null:
-		_cape_pivot.rotation.x = lerpf(_cape_pivot.rotation.x, cape_pitch, k)
-	if _left_leg_pivot != null:
-		_left_leg_pivot.rotation.x = lerpf(_left_leg_pivot.rotation.x, leg_swing, k)
-	if _right_leg_pivot != null:
-		_right_leg_pivot.rotation.x = lerpf(_right_leg_pivot.rotation.x, -leg_swing, k)
+	if _motion != null and _motion.is_rig_ready():
+		_motion.play_state(anim_state, 0.09, anim_spd, false)
+		_motion.step_motion(delta, visual_root, velocity, false, 0.65 if _state == State.LUNGE else 0.0)
 
 
 func receive_martial_hit(raw_damage: float, _armor_pierce: float, elem: String) -> void:
